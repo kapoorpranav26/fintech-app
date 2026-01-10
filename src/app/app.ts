@@ -16,5 +16,5 @@ export class AppComponent {
   showNavBar(): boolean {
     return this.router.url !== '/login' && this.router.url !== '/';
   }
-  isDarkMode = true;
+  // isDarkMode = true;
 }

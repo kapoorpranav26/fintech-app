@@ -83,3 +83,97 @@
     .percent-tag { padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; }
   }
 }
+
+/* =========================================
+   🌙 DARK MODE FOR STATS PAGE
+   ========================================= */
+:host-context(body.dark-theme) {
+  
+  /* 1. Main Background */
+  .stats-container {
+    background-color: #121212 !important;
+  }
+
+  /* 2. Text Colors (Header & Chart Center) */
+  .stats-header h2,
+  .chart-center .value,
+  .list-header h3 {
+    color: white !important;
+  }
+  
+  /* 3. Header Controls (Back Button & Date) */
+  .stats-header {
+    .icon-btn { color: white !important; }
+
+    .date-selector {
+      background-color: #1E1E1E !important; /* Dark Grey Box */
+      color: white !important;
+      border: 1px solid #333;
+      i { color: white !important; }
+    }
+
+    /* The Dropdown Menu */
+    .date-dropdown {
+      background-color: #1E1E1E !important;
+      border: 1px solid #333;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5); /* Stronger shadow for dark mode */
+      
+      .month-item {
+        color: #AAAAAA;
+        &:hover {
+          background-color: #333;
+          color: white;
+        }
+      }
+    }
+  }
+
+  /* 4. Tab Switcher */
+  .tab-switcher {
+    background-color: #1E1E1E !important;
+    .tab {
+      color: #666; /* Inactive Text */
+      &.active {
+        background-color: #333 !important; /* Active Tab Background */
+        color: white !important;
+      }
+    }
+  }
+
+  /* 5. OVERVIEW CARDS (Fixing the Inline Styles) */
+  .overview-section .stat-card {
+    /* override the [style.background] from TS */
+    background: #1E1E1E !important; 
+    border: 1px solid #333;
+
+    .label {
+      color: #AAAAAA !important;
+    }
+
+    /* Force the values/icons to be white, 
+       because the original dark-blue text is invisible on black */
+    .val, .icon {
+      color: white !important; 
+      /* Optional: preserve the original color but make it glow */
+      /* filter: brightness(2); */ 
+    }
+  }
+
+  /* 6. Breakdown List & Percent Tags */
+  .list-item {
+    background-color: #1E1E1E !important;
+    border: 1px solid #333;
+    box-shadow: none !important;
+
+    .item-left .item-info .name { color: white !important; }
+    .item-left .item-info .amount { color: #888 !important; }
+
+    /* The Percent Tag (e.g. 50%) */
+    .percent-tag {
+      /* Override the pastel background */
+      background: #333 !important; 
+      /* Override the dark text color */
+      color: white !important; 
+    }
+  }
+}

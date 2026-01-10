@@ -128,3 +128,99 @@ header {
 }
 
 @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+
+/* =========================================
+   🌙 DARK MODE OVERRIDES
+   ========================================= */
+:host-context(body.dark-theme) {
+  
+  /* 1. Main Background */
+  .card-page {
+    background-color: #121212 !important;
+  }
+
+  /* 2. Headers & Text */
+  header h2, 
+  .settings-list h3 {
+    color: white !important;
+  }
+
+  /* 3. Header Buttons (Add Button) */
+  header .add-btn {
+    background-color: #1E1E1E !important; /* Dark Grey */
+    color: white !important;
+  }
+
+  /* 4. Quick Actions (Freeze, PIN, Limits) */
+  .quick-actions .action-btn {
+    .icon-box {
+      background-color: #1E1E1E !important;
+      color: white !important;
+      border: 1px solid #333; /* Subtle border for definition */
+    }
+    span {
+      color: #AAAAAA !important; /* Muted text */
+    }
+    
+    /* Keep "Active" state red */
+    .icon-box.active {
+      background-color: #3d0000 !important;
+      color: #FF4444 !important;
+      border-color: #FF4444 !important;
+    }
+  }
+
+  /* 5. Settings List Items */
+  .setting-item {
+    background-color: #1E1E1E !important;
+    color: white !important;
+    
+    /* Icon color inside list */
+    .left i { color: #8B6DFF !important; } /* Lighter purple */
+    
+  /* --- PASTE THE NEW TOGGLE CODE HERE --- */
+    .toggle-switch {
+      background-color: #444 !important;
+      .knob {
+        left: 2px !important;
+        background-color: white !important;
+      }
+    }
+
+    .toggle-switch.on {
+      background-color: #2ECC71 !important;
+      .knob {
+        left: 2px !important;
+      }
+    }
+  }
+
+  /* 6. MODAL DARK MODE (Popup) */
+  .modal-content {
+    background-color: #1E1E1E !important;
+    border: 1px solid #333;
+
+    .modal-header h3 { color: white !important; }
+    
+    .close-btn {
+      background-color: #2C2C2C !important;
+      color: white !important;
+    }
+
+    /* Form Inputs inside Modal */
+    .modal-body {
+      input {
+        background-color: #2C2C2C !important;
+        color: white !important;
+        border: 1px solid #444;
+        &::placeholder { color: #888; }
+      }
+
+      /* Limit Text */
+      .limits-group p { color: #AAAAAA !important; }
+      .limits-group .limit-value { color: white !important; }
+    }
+  }
+   
+}
