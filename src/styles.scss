@@ -1,1 +1,143 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global Variables for a Rich UI */
+:root {
+  --primary-dark: #1F1D2B;
+  --primary-gradient: linear-gradient(135deg, #2D1B69 0%, #1E1E2D 100%);
+  --accent-purple: #6F4CFF;
+  --bg-light: #F8F9FE;
+  --text-dark: #1A1A1A;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar { width: 0px; }
+
+/* =========================================
+   🌙 DARK MODE FIXES
+   ========================================= */
+body.dark-theme {
+  
+  /* 1. FIX THE WHITE BOTTOM BAR (Target HTML too) */
+  &, html {
+    background-color: #121212 !important;
+    min-height: 100vh;
+  }
+
+  /* 2. FORCE DARK BACKGROUNDS (Fixes white corners) */
+  .mobile-container, 
+  .stats-container, 
+  .card-page, 
+  .info-page, 
+  .login-container, 
+  .content-area,
+  :host {
+    background-color: #121212 !important;
+  }
+
+  /* 3. CARD & ELEMENT BACKGROUNDS (Dark Grey) */
+  .balance-card, 
+  .menu-card, 
+  .setting-item, 
+  .list-item, 
+  .nav-item,
+  .date-selector,
+  .info-card,
+  .txn-item,
+  .modal-content,
+  .bottom-nav {
+    background-color: #1E1E1E !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 4. FIX NAVIGATION CURVE (The scoop around the scan button) */
+  .scan-wrapper, 
+  .scan-wrapper::before, 
+  .scan-wrapper::after {
+    background-color: #1E1E1E !important; 
+    border-color: #1E1E1E !important;
+    box-shadow: none !important;
+  }
+
+  /* 5. FIX TEXT VISIBILITY */
+  h1, h2, h3, h4, span, label, p, div, strong {
+    color: white !important;
+  }
+  
+  /* 6. FIX ICONS & BUTTONS (The White Squares) */
+  .icon-box, .add-btn, .back-btn {
+    background-color: #2C2C2C !important;
+    color: white !important;
+    i { color: white !important; }
+  }
+
+  /* 7. FIX STATS "OVERVIEW CARDS" & "PERCENT TAGS" */
+  .stat-card, .percent-tag {
+    background-color: #2C2C2C !important;
+    box-shadow: none !important;
+  }
+  
+  .stat-card .val, 
+  .stat-card .icon,
+  .percent-tag {
+    color: inherit !important;
+    filter: brightness(1.5);
+  }
+
+  /* 8. FIX TABS & INSIGHT BANNER */
+  .tab-switcher {
+    background-color: #1E1E1E !important;
+    .tab {
+      color: #888 !important; 
+      &.active {
+        background-color: #2C2C2C !important;
+        color: white !important;
+      }
+    }
+  }
+
+  .insight-banner {
+    background-color: #2C2C2C !important;
+    border: 1px solid #333;
+    .bulb { background: transparent !important; }
+  }
+
+  /* 9. FORM INPUTS */
+  input {
+    background-color: #2C2C2C !important;
+    color: white !important;
+    border-color: #444 !important;
+  }
+
+  /* 10. EXCEPTIONS (Keep these colored) */
+  .amount.negative { color: #FF4444 !important; }
+  .amount { color: #2ECC71 !important; }
+  .logout-btn { background-color: #3d0000 !important; color: #ff4d4d !important; }
+  
+  /* 11. FIX TOGGLE SWITCH ANIMATION */
+  .toggle-switch.on .knob {
+    transform: translateX(20px);
+  }
+
+  .toggle-switch {
+    background-color: #444 !important; /* Default off state in dark mode */
+  }
+
+  .toggle-switch.on {
+    background-color: #2ECC71 !important;
+  }
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  /* Match this hex code to your app's background color */
+  background-color: #121212 !important; 
+}

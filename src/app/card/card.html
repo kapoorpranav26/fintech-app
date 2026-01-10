@@ -1,0 +1,107 @@
+<div class="card-page">
+  <header>
+    <h2>My Cards</h2>
+    <button class="add-btn" (click)="openModal('add')">
+      <i class="ph ph-plus"></i>
+    </button>
+  </header>
+
+  <div class="credit-card" [class.frozen]="isFrozen">
+    <div class="card-top">
+      <i class="ph ph-asterisk-simple chip"></i>
+      <span class="bank-name">NeoBank</span>
+    </div>
+    
+    <div class="card-number">
+      <span>5412</span> <span>7512</span> <span>3412</span> <span>3456</span>
+    </div>
+
+    <div class="card-bottom">
+      <div class="details">
+        <label>Card Holder</label>
+        <span>KARAN A.</span>
+      </div>
+      <div class="details">
+        <label>Expires</label>
+        <span>12/28</span>
+      </div>
+      <div class="logo">
+        <div class="circle red"></div>
+        <div class="circle yellow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <div class="action-btn" (click)="toggleFreeze()">
+      <div class="icon-box" [class.active]="isFrozen">
+        <i class="ph" [class.ph-lock-key]="!isFrozen" [class.ph-lock-key-open]="isFrozen"></i>
+      </div>
+      <span>{{ isFrozen ? 'Unfreeze' : 'Freeze' }}</span>
+    </div>
+
+    <div class="action-btn" (click)="openModal('pin')">
+      <div class="icon-box"><i class="ph ph-password"></i></div>
+      <span>Change PIN</span>
+    </div>
+
+    <div class="action-btn" (click)="openModal('limits')">
+      <div class="icon-box"><i class="ph ph-shield-check"></i></div>
+      <span>Limits</span>
+    </div>
+  </div>
+
+  <div class="settings-list">
+    <h3>Card Settings</h3>
+    
+    <div class="setting-item" *ngFor="let item of settings">
+      <div class="left">
+        <i class="ph" [ngClass]="item.icon"></i>
+        <span>{{ item.label }}</span>
+      </div>
+      
+      <div class="toggle-switch" 
+           [class.on]="item.active" 
+           (click)="item.active = !item.active">
+        <div class="knob"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" *ngIf="activeModal" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    
+    <div class="modal-header">
+      <h3 *ngIf="activeModal === 'add'">Add New Card</h3>
+      <h3 *ngIf="activeModal === 'pin'">Change PIN</h3>
+      <h3 *ngIf="activeModal === 'limits'">Spending Limits</h3>
+      
+      <button class="close-btn" (click)="closeModal()"><i class="ph ph-x"></i></button>
+    </div>
+
+    <div class="modal-body">
+      
+      <div *ngIf="activeModal === 'add'" class="form-group">
+        <input type="text" placeholder="Card Holder Name" [(ngModel)]="newCard.holder">
+        <input type="text" placeholder="Card Number" [(ngModel)]="newCard.number">
+        <input type="text" placeholder="MM/YY" [(ngModel)]="newCard.expiry">
+      </div>
+
+      <div *ngIf="activeModal === 'pin'" class="form-group">
+        <input type="password" placeholder="Current PIN" [(ngModel)]="pinData.current">
+        <input type="password" placeholder="New PIN (4 digits)" [(ngModel)]="pinData.new">
+      </div>
+
+      <div *ngIf="activeModal === 'limits'" class="limits-group">
+        <p>Daily Transaction Limit</p>
+        <div class="limit-value">${{ limitValue | number }}</div>
+        <input type="range" min="0" max="10000" step="100" [(ngModel)]="limitValue">
+      </div>
+
+      <button class="save-btn" (click)="saveChanges()">Save Changes</button>
+    </div>
+
+  </div>
+</div>

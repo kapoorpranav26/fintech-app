@@ -1,0 +1,45 @@
+<header class="profile-header">
+  <div class="header-content">
+    <div class="avatar-container">
+      <img [src]="user.avatar" alt="Profile">
+      <button class="edit-btn"><i class="ph ph-pencil-simple"></i></button>
+    </div>
+    <h2>{{ user.name }}</h2>
+    <span class="email">{{ user.email }}</span>
+  </div>
+</header>
+
+<main class="content-area">
+  
+  <div class="menu-card">
+    <h3>Account</h3>
+    
+    <div class="menu-item" *ngFor="let item of menuItems" (click)="navigate(item.route)">
+      <div class="left">
+        <div class="icon-box" [style.background]="item.bg" [style.color]="item.color">
+          <i class="ph" [ngClass]="item.icon"></i>
+        </div>
+        <span>{{ item.title }}</span>
+      </div>
+      <i class="ph ph-caret-right chevron"></i>
+    </div>
+
+    <div class="menu-item">
+      <div class="left">
+        <div class="icon-box dark-mode">
+          <i class="ph ph-moon"></i>
+        </div>
+        <span>Dark Mode</span>
+      </div>
+      <div class="toggle-switch" [class.on]="isDarkMode" (click)="toggleTheme()">
+        <div class="knob"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="logout-btn" (click)="logout()">
+    <i class="ph ph-sign-out"></i>
+    Log Out
+  </button>
+
+</main>

@@ -1,3 +1,22 @@
 import { Routes } from '@angular/router';
-
-export const routes: Routes = [];
+import { HomeComponent } from './home/home'; // Make sure imports match your filenames
+import { StatsComponent } from './stats/stats';
+import { CardComponent } from './card/card';
+import { ScanComponent } from './scan/scan';
+import { ProfileComponent } from './profile/profile';
+import { LoginComponent } from './login/login';
+import { PersonalInfo } from './personal-info/personal-info';
+import { Settings } from './settings/settings';
+import { HelpCenterComponent } from './help-center/help-center';
+export const routes: Routes = [
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent},
+  { path: 'home', component: HomeComponent },
+  { path: 'stats', component: StatsComponent },
+  { path: 'card', component: CardComponent },
+  { path: 'scan', component: ScanComponent },
+  { path: 'profile', component: ProfileComponent },
+  { path: 'personal-info', component: PersonalInfo },
+  { path: 'settings', component: Settings},
+  { path: 'help-center', component: HelpCenterComponent}
+];

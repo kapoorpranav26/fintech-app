@@ -1,0 +1,76 @@
+<div class="stats-container">
+  
+  <header class="stats-header">
+    <button class="icon-btn" routerLink="/home">
+      <i class="ph ph-caret-left"></i>
+    </button>
+    <h2>Statistic</h2>
+    
+    <div class="date-wrapper">
+      <div class="date-selector" (click)="toggleDatePicker()">
+        <span>{{ currentDate }}</span>
+        <i class="ph ph-caret-down"></i>
+      </div>
+      <div class="date-dropdown" *ngIf="showDatePicker">
+        <div *ngFor="let month of availableMonths" 
+             class="month-item" 
+             (click)="selectMonth(month)">
+          {{ month }}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-switcher">
+    <div class="tab" [class.active]="activeTab === 'income'" (click)="switchTab('income')">
+      Income
+    </div>
+    <div class="tab" [class.active]="activeTab === 'outcome'" (click)="switchTab('outcome')">
+      Outcome
+    </div>
+  </div>
+
+  <div class="overview-section">
+    <div class="stat-card" *ngFor="let stat of overviewStats" [style.background]="stat.color">
+      <div class="icon" [style.color]="stat.text"><i class="ph" [ngClass]="stat.icon"></i></div>
+      <div class="info">
+        <span class="label">{{ stat.label }}</span>
+        <span class="val" [style.color]="stat.text">{{ stat.value }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-section">
+    <div class="chart-wrapper">
+      <canvas baseChart 
+        [data]="doughnutChartData" 
+        [type]="doughnutChartType"
+        [options]="chartOptions">
+      </canvas>
+      
+      <div class="chart-center">
+        <span class="label">TOTAL {{ activeTab | uppercase }}</span>
+        <span class="value">$20,173</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="breakdown-list">
+    <div class="list-header">
+      <h3>{{ activeTab | titlecase }} Breakdown</h3>
+    </div>
+    
+    <div class="list-item" *ngFor="let item of currentList">
+      <div class="item-left">
+        <div class="item-info">
+          <span class="name">{{ item.name }}</span>
+          <span class="amount">${{ item.amount | number:'1.2-2' }}</span>
+        </div>
+      </div>
+      <div class="percent-tag" [style.background]="item.color" [style.color]="item.tagColor">
+        {{ item.percent }}%
+      </div>
+    </div>
+  </div>
+
+</div>

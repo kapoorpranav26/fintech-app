@@ -1,0 +1,45 @@
+<div class="login-container">
+  
+  <div class="header">
+    <div class="logo-circle">
+      <i class="ph ph-wallet"></i>
+    </div>
+    <h1>Welcome Back!</h1>
+    <p>Sign in to manage your finances</p>
+  </div>
+
+  <form (ngSubmit)="onLogin()" class="login-form">
+    
+    <div class="input-group">
+      <label>Email Address</label>
+      <div class="input-wrapper">
+        <i class="ph ph-envelope-simple"></i>
+        <input type="email" [(ngModel)]="email" name="email" placeholder="name@example.com" required>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <div class="input-wrapper">
+        <i class="ph ph-lock-key"></i>
+        <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required>
+      </div>
+    </div>
+
+    <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="actions">
+      <a href="#" class="forgot">Forgot Password?</a>
+    </div>
+
+    <button type="submit" class="login-btn">
+      Sign In
+      <i class="ph ph-arrow-right"></i>
+    </button>
+  </form>
+
+  <div class="footer">
+    <p>Don't have an account? <span>Sign Up</span></p>
+  </div>
+
+</div>
