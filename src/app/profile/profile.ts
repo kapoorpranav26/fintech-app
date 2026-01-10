@@ -1,25 +1,25 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router'; // Import Router
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common'; // Important for Standalone components
+import { Router } from '@angular/router'; 
+import { ThemeService } from '../theme'; // Ensure path is correct
 
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule], 
   templateUrl: './profile.html',
   styleUrls: ['./profile.scss']
 })
-export class ProfileComponent {
+export class ProfileComponent implements OnInit {
   
   isDarkMode = false;
 
   user = {
     name: 'Karan Aujla',
     email: 'karanaujla@gmail.com',
-    avatar: 'https://i.scdn.co/image/ab676161000051748a4c60d0eebe893f72e42979'
+    avatar: 'https://i.pravatar.cc/150?img=11' // Fixed generic image for testing
   };
 
-  // Added 'route' property to each item
   menuItems = [
     { title: 'Personal Info', icon: 'ph-user', color: '#6F4CFF', bg: '#F2EFFF', route: '/personal-info' },
     { title: 'My Cards', icon: 'ph-credit-card', color: '#FF0000', bg: '#FFF0F0', route: '/card' },
@@ -27,26 +27,25 @@ export class ProfileComponent {
     { title: 'Help Center', icon: 'ph-question', color: '#F79E1B', bg: '#FFF8E1', route: '/help-center' }
   ];
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private themeService: ThemeService) {}
 
-  // Navigate when a menu item is clicked
+  ngOnInit() {
+    // Subscribe to the global theme service
+    this.themeService.isDarkMode$.subscribe(isDark => {
+      this.isDarkMode = isDark;
+    });
+  }
+
   navigate(path: string) {
     this.router.navigate([path]);
   }
 
-  // Toggle Dark Mode
   toggleTheme() {
-    this.isDarkMode = !this.isDarkMode;
-    if (this.isDarkMode) {
-      document.body.classList.add('dark-theme'); // Adds class to the whole body
-    } else {
-      document.body.classList.remove('dark-theme');
-    }
+    // We send the NEW state to the service
+    this.themeService.toggleTheme(!this.isDarkMode);
   }
 
-  // Logout Logic
   logout() {
-    // In a real app, you would clear user tokens here
     this.router.navigate(['/login']);
   }
 }
