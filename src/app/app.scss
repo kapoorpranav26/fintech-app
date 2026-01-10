@@ -53,7 +53,7 @@
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    color: #C4C4C4;
+    color: #9CA3AF;
     cursor: pointer;
     transition: color 0.3s ease;
 
@@ -61,7 +61,7 @@
     span { font-size: 11px; font-weight: 500; }
 
     &.active {
-      color: #2D1B69;
+      color: #7F56D9;
       /* Optional: Make active icon pop more in dark mode */
       .dark-mode & {
         color: #7F56D9; /* A lighter purple for better contrast */
