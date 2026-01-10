@@ -1,7 +1,10 @@
-/* Header Gradient */
+/* --- VARIABLES --- */
+$primary-gradient: linear-gradient(135deg, #2D1B69 0%, #1E1E2D 100%);
+
+/* --- HEADER --- */
 .home-header {
   height: 220px;
-  background: var(--primary-gradient);
+  background: $primary-gradient;
   padding: 40px 24px 0;
   border-bottom-left-radius: 40px;
   border-bottom-right-radius: 40px;
@@ -17,17 +20,18 @@
   }
 }
 
+/* --- CONTENT AREA --- */
 .content-area {
   padding: 0 24px;
-  margin-top: -90px; /* Pulls content up over the header */
+  margin-top: -90px;
 }
 
-/* Glassy Balance Card */
+/* --- BALANCE CARD --- */
 .balance-card {
   background: white;
   border-radius: 30px;
   padding: 24px;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
   
   .top-label { color: #9CA3AF; font-size: 12px; font-weight: 600; letter-spacing: 1px; display: flex; justify-content: space-between; }
   .amount { font-size: 36px; font-weight: 700; color: #2D1B69; margin: 10px 0 25px; }
@@ -37,7 +41,7 @@
     .btn-group {
       display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; color: #555;
       .icon-box {
-        width: 52px; height: 52px; background: #F4F1FF; color: var(--accent-purple); border-radius: 20px;
+        width: 52px; height: 52px; background: #F4F1FF; color: #6F4CFF; border-radius: 20px;
         display: flex; align-items: center; justify-content: center; font-size: 22px;
         transition: transform 0.1s;
         &:active { transform: scale(0.95); }
@@ -46,6 +50,7 @@
   }
 }
 
+/* --- INSIGHT BANNER --- */
 .insight-banner {
   margin: 24px 0;
   background: #F8F6FF;
@@ -58,69 +63,123 @@
   i { color: #9CA3AF; }
 }
 
-/* Clean Transaction List */
+/* --- TRANSACTIONS LIST --- */
 .transactions-list {
-  h3 { font-size: 18px; color: var(--text-dark); margin-bottom: 16px; }
+  /* FORCE DEFAULT LIGHT MODE COLOR */
+  h3 { 
+    font-size: 18px; 
+    color: #1A1A1A !important; /* <--- Force Black in Light Mode */
+    margin-bottom: 16px; 
+  }
+  
   .txn-item {
     display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+    
     .left {
       display: flex; gap: 16px; align-items: center;
       .logo { width: 50px; height: 50px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-      .info { display: flex; flex-direction: column; gap: 4px; .title { font-weight: 600; font-size: 15px; } .desc { font-size: 12px; color: #9CA3AF; } }
+      .info { 
+        display: flex; flex-direction: column; gap: 4px; 
+        
+        /* FORCE DEFAULT LIGHT MODE COLOR */
+        .title { 
+            font-weight: 600; 
+            font-size: 15px; 
+            color: #1A1A1A !important; /* <--- Force Black in Light Mode */
+        } 
+        .desc { font-size: 12px; color: #9CA3AF; } 
+      }
     }
-    .amount { font-weight: 600; font-size: 15px; color: var(--success-green); &.negative { color: var(--text-dark); } }
+    
+    .amount { 
+      font-weight: 600; font-size: 15px; color: #22C55E; 
+      
+      /* FORCE DEFAULT LIGHT MODE COLOR */
+      &.negative { 
+          color: #1A1A1A !important; /* <--- Force Black in Light Mode */
+      } 
+    }
   }
 }
 
-/* ... existing code ... */
-
-/* MODAL STYLES */
+/* --- MODAL --- */
 .modal-overlay {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.6); /* Darken background */
-  backdrop-filter: blur(4px);      /* Blur background */
-  display: flex; align-items: center; justify-content: center;
-  z-index: 1000;
-  animation: fadeIn 0.2s ease-out;
-
+  background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+  
   .modal-content {
-    background: white;
-    width: 85%;
-    max-width: 320px;
-    border-radius: 24px;
-    padding: 24px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-
+    background: white; width: 85%; max-width: 320px; border-radius: 24px; padding: 24px;
+    
     .modal-header {
       display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
       h3 { margin: 0; font-size: 20px; color: #1A1A1A; }
       .close-btn { background: #F5F5F7; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; }
     }
-
+    
     .modal-body {
       p { font-size: 14px; color: #9CA3AF; margin-bottom: 12px; }
-      
       .input-wrapper {
-        display: flex; align-items: center; gap: 8px; background: #F8F9FE; padding: 16px; border-radius: 16px; margin-bottom: 16px; border: 2px solid transparent;
-        &:focus-within { border-color: #6F4CFF; background: white; }
-        span { font-size: 24px; font-weight: 600; color: #1A1A1A; }
-        input { border: none; background: transparent; font-size: 24px; font-weight: 600; color: #1A1A1A; width: 100%; outline: none; }
+        display: flex; align-items: center; gap: 8px; background: #F8F9FE; padding: 16px; border-radius: 16px; margin-bottom: 16px;
+        span, input { font-size: 24px; font-weight: 600; color: #1A1A1A; }
+        input { border: none; background: transparent; width: 100%; outline: none; }
       }
-
-      .quick-amounts {
-        display: flex; gap: 10px; margin-bottom: 24px;
-        button { flex: 1; padding: 8px; background: white; border: 1px solid #E5E7EB; border-radius: 12px; font-weight: 600; cursor: pointer; color: #555; &:hover { background: #F8F9FE; border-color: #6F4CFF; color: #6F4CFF; } }
-      }
-
-      .confirm-btn {
-        width: 100%; padding: 16px; background: #2D1B69; color: white; border: none; border-radius: 16px; font-size: 16px; font-weight: 600; cursor: pointer;
-        &:active { transform: scale(0.98); }
-      }
+      .quick-amounts { display: flex; gap: 10px; margin-bottom: 24px; button { flex: 1; padding: 8px; background: white; border: 1px solid #E5E7EB; border-radius: 12px; } }
+      .confirm-btn { width: 100%; padding: 16px; background: #2D1B69; color: white; border: none; border-radius: 16px; font-weight: 600; }
     }
   }
 }
 
-/* Animations */
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+/* =========================================
+   DARK MODE FORCED OVERRIDES
+   ========================================= */
+/* The dark mode rules are AT THE BOTTOM, so they override the light mode rules 
+   when the .dark-theme class is present. */
+
+::ng-deep body.dark-theme {
+  
+  /* 1. Transactions List: Force White */
+  .transactions-list h3 { 
+    color: #FFFFFF !important; 
+  }
+  .transactions-list .txn-item .title { 
+    color: #FFFFFF !important; 
+  }
+  .transactions-list .txn-item .amount.negative { 
+    color: #FFFFFF !important; 
+  }
+
+  /* 2. Balance Card: Force Dark BG, White Text */
+  .balance-card { 
+    background: #1E1E1E !important; 
+    .amount { color: #FFFFFF !important; }
+    .btn-group span { color: #d1d1d1 !important; }
+    .btn-group .icon-box { 
+      background: rgba(255,255,255,0.1) !important; 
+      color: white !important; 
+    }
+  }
+  
+  /* 3. Insight Banner */
+  .insight-banner {
+    background: #1E1E2D !important;
+    color: #E0E0E0 !important;
+  }
+  
+  /* 4. Modal */
+  .modal-content {
+    background: #1E1E1E !important;
+    
+    .modal-header h3 { color: white !important; }
+    .modal-header .close-btn { background: rgba(255,255,255,0.1) !important; color: white !important; }
+    
+    .input-wrapper { background: rgba(255,255,255,0.05) !important; }
+    .input-wrapper span, .input-wrapper input { color: white !important; }
+    
+    .quick-amounts button { 
+      background: rgba(255,255,255,0.05) !important; 
+      color: white !important; 
+      border-color: transparent !important; 
+    }
+  }
+}

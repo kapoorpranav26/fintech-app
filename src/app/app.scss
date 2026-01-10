@@ -74,7 +74,7 @@
   .scan-wrapper {
     position: relative;
     top: -35px;
-    background: transparent; /* Ensure no background color */
+    background: transparent !important; /* Ensure no background color */
     
     .scan-btn {
       width: 64px;
@@ -85,7 +85,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 20px -5px rgba(127, 86, 217, 0.5); /* Glow effect */
+      box-shadow: none !important; /* Glow effect */
       transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       
       i { 
