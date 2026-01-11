@@ -72,4 +72,18 @@ export class HomeComponent {
 
     this.closeModal();
   }
+
+  /* --- NEW NOTIFICATION LOGIC --- */
+  isNotificationsOpen = false;
+  unreadCount = 2;
+
+  toggleNotifications() {
+    this.isNotificationsOpen = !this.isNotificationsOpen;
+  }
+
+  markAllRead() {
+    this.unreadCount = 0;
+    // Optional: Close menu after clearing
+    // this.isNotificationsOpen = false; 
+  }
 }
