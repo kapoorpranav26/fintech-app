@@ -14,7 +14,7 @@ export class AppComponent {
 
   // Helper function to check if we should show the nav
   showNavBar(): boolean {
-    return this.router.url !== '/login' && this.router.url !== '/' && this.router.url !== '/forgot-password' ;
+    return this.router.url !== '/login' && this.router.url !== '/' && this.router.url !== '/forgot-password' && this.router.url !== '/signup' ;
   }
   // isDarkMode = true;
 }
