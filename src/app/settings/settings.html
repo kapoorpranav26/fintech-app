@@ -1,1 +1,92 @@
-<p>settings works!</p>
+<div class="settings-page" (click)="closeAllDropdowns()">
+  
+  <header>
+    <button class="back-btn" (click)="goBack()">
+      <i class="ph ph-caret-left"></i>
+    </button>
+    <h2>Settings</h2>
+    <div class="spacer"></div>
+  </header>
+
+  <main>
+
+    <div class="section-title">Preferences</div>
+    
+    <div class="card-group">
+      
+      <div class="setting-item">
+        <div class="left">
+          <div class="icon-box"><i class="ph ph-currency-dollar"></i></div>
+          <span>Currency</span>
+        </div>
+        
+        <div class="custom-select">
+          <div class="selected-value" (click)="toggleDropdown('currency', $event)">
+            {{ selectedCurrency }} 
+            <i class="ph ph-caret-down" [class.rotate]="activeDropdown === 'currency'"></i>
+          </div>
+          
+          <div class="dropdown-menu" *ngIf="activeDropdown === 'currency'">
+            <div class="option" *ngFor="let c of currencies" 
+                 (click)="selectOption('currency', c)"
+                 [class.active]="c === selectedCurrency">
+              {{ c }}
+              <i class="ph ph-check" *ngIf="c === selectedCurrency"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <div class="left">
+          <div class="icon-box"><i class="ph ph-translate"></i></div>
+          <span>Language</span>
+        </div>
+        
+        <div class="custom-select">
+          <div class="selected-value" (click)="toggleDropdown('language', $event)">
+            {{ selectedLanguage }} 
+            <i class="ph ph-caret-down" [class.rotate]="activeDropdown === 'language'"></i>
+          </div>
+          
+          <div class="dropdown-menu" *ngIf="activeDropdown === 'language'">
+            <div class="option" *ngFor="let l of languages" 
+                 (click)="selectOption('language', l)"
+                 [class.active]="l === selectedLanguage">
+              {{ l }}
+              <i class="ph ph-check" *ngIf="l === selectedLanguage"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-title">Security & Alerts</div>
+    <div class="card-group">
+      <div class="setting-item" *ngFor="let item of settings">
+        <div class="left">
+          <div class="icon-box"><i class="ph" [ngClass]="item.icon"></i></div>
+          <span>{{ item.label }}</span>
+        </div>
+        <div class="toggle-switch" [class.on]="item.active" (click)="item.active = !item.active">
+          <div class="knob"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Danger Zone</div>
+    <div class="card-group">
+      <div class="setting-item danger" (click)="deleteAccount()">
+        <div class="left">
+          <div class="icon-box red"><i class="ph ph-trash"></i></div>
+          <span class="red-text">Delete Account</span>
+        </div>
+        <i class="ph ph-caret-right chevron"></i>
+      </div>
+    </div>
+
+  </main>
+  
+  <div class="version-info">Version 1.0.4 (Beta)</div>
+</div>

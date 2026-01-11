@@ -1,0 +1,240 @@
+/* =========================================
+   LIGHT MODE (DEFAULT)
+   ========================================= */
+
+/* --- PAGE LAYOUT --- */
+.settings-page {
+  padding: 24px 24px 100px 24px;
+  background-color: #F8F9FE;
+  min-height: 100vh;
+  cursor: default; 
+}
+
+/* --- HEADER --- */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 30px; margin-top: 10px;
+
+  h2 { font-size: 20px; color: #1A1A1A; margin: 0; font-weight: 700; }
+  
+  .back-btn {
+    width: 40px; height: 40px; 
+    background: white; border: none;
+    border-radius: 12px; 
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #1A1A1A; 
+    cursor: pointer;
+    transition: transform 0.1s;
+
+    &:active { transform: scale(0.95); }
+  }
+  .spacer { width: 40px; } 
+}
+
+/* --- SECTIONS --- */
+.section-title {
+  font-size: 13px; font-weight: 600; color: #9CA3AF; 
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 12px; margin-left: 4px;
+}
+
+.card-group {
+  background: white; border-radius: 20px; padding: 8px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+  /* Default position */
+  position: relative; 
+}
+
+/* --- LIST ITEMS --- */
+.setting-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #F3F4F6;
+  position: relative; 
+  
+  &:last-child { border-bottom: none; }
+
+  /* Left Side (Icon + Label) */
+  .left {
+    display: flex; align-items: center; gap: 14px;
+    
+    .icon-box {
+      width: 36px; height: 36px; background: #F3F4F6;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      color: #555; font-size: 18px;
+    }
+    span { font-size: 15px; font-weight: 500; color: #1A1A1A; }
+  }
+
+  /* --- CUSTOM DROPDOWN STYLES --- */
+  .custom-select {
+    position: relative;
+    
+    /* The Clickable Button */
+    .selected-value {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; color: #6F4CFF; font-weight: 600;
+      cursor: pointer;
+      padding: 8px 12px;
+      background: #F8F9FE;
+      border-radius: 12px;
+      transition: background 0.2s;
+      min-width: 100px; 
+      justify-content: flex-end;
+
+      &:hover { background: #F0EBFF; }
+
+      i { transition: transform 0.3s ease; }
+      i.rotate { transform: rotate(180deg); }
+    }
+
+    /* The Floating Menu */
+    .dropdown-menu {
+      position: absolute;
+      top: 45px; right: 0;
+      width: 160px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      padding: 8px;
+      z-index: 999; /* Ensure menu sits very high */
+      animation: slideDown 0.2s ease-out;
+
+      .option {
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 14px; color: #1A1A1A;
+        display: flex; justify-content: space-between; align-items: center;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover { background: #F8F9FE; }
+        
+        &.active { 
+          color: #6F4CFF; 
+          font-weight: 600;
+          background: #F0EBFF;
+        }
+      }
+    }
+  }
+
+  /* --- TOGGLE SWITCH --- */
+  .toggle-switch {
+    width: 44px; height: 24px; 
+    background: #E0E0E0; 
+    border-radius: 12px; 
+    position: relative; cursor: pointer; 
+    transition: 0.3s;
+    
+    .knob { 
+      width: 20px; height: 20px; 
+      background: white; 
+      border-radius: 50%; 
+      position: absolute; 
+      top: 2px; 
+      left: 2px; 
+      transition: 0.3s; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+    }
+    
+    &.on {
+      background: #2ECC71;
+      .knob { left: 22px; } 
+    }
+  }
+  
+  /* --- DANGER ZONE ITEMS --- */
+  &.danger { cursor: pointer; }
+  .icon-box.red { background: #FFF0F0; color: #FF3B30; }
+  .red-text { color: #FF3B30; }
+  .chevron { color: #ccc; }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.version-info {
+  text-align: center; color: #ccc; font-size: 12px; margin-top: 40px;
+}
+
+
+/* =========================================
+   🌙 DARK MODE OVERRIDES
+   ========================================= */
+:host-context(body.dark-theme) {
+  
+  .settings-page { background-color: #121212 !important; }
+
+  header h2 { color: white !important; }
+  header .back-btn { background-color: #1E1E1E !important; color: white !important; }
+
+  .card-group { background-color: #1E1E1E !important; }
+  .setting-item { border-bottom-color: #2C2C2C !important; }
+
+  .setting-item .left span { color: white !important; }
+  .setting-item .left .icon-box { background-color: #2C2C2C !important; color: white !important; }
+
+  /* Custom Dropdown Dark Mode */
+  .custom-select {
+    .selected-value {
+      background: #2C2C2C !important;
+      color: #8B6DFF !important; 
+      &:hover { background: #333 !important; }
+    }
+
+    .dropdown-menu {
+      background: #2C2C2C !important;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5) !important;
+      border: 1px solid #333;
+      
+      .option {
+        color: white !important;
+        &:hover { background: #333 !important; }
+        
+        &.active {
+          background: rgba(139, 109, 255, 0.2) !important;
+          color: #8B6DFF !important;
+        }
+      }
+    }
+  }
+
+  .toggle-switch {
+    background-color: #444 !important;
+    .knob { left: 2px !important; 
+        background-color: white !important; }
+  }
+  .toggle-switch.on {
+    background-color: #2ECC71 !important;
+    .knob { left: 2px !important; }
+  }
+
+  .icon-box.red { background-color: #3d0000 !important; }
+}
+
+/* =========================================
+   🚨 CRITICAL FIX FOR DROPDOWN OVERLAP
+   ========================================= */
+
+/* We explicitly set the 'z-index' of the cards.
+   We target the children of <main>.
+   - Child 2 is the 'Preferences' card group.
+   - Child 4 is the 'Security' card group.
+   
+   We give child 2 a HIGHER z-index (50) than child 4 (40).
+*/
+
+main > div:nth-child(2) {
+  position: relative;
+  z-index: 50; 
+}
+
+main > div:nth-child(4) {
+  position: relative;
+  z-index: 40;
+}
