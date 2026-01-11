@@ -1,0 +1,281 @@
+/* --- VARIABLES --- */
+$primary-purple: #2D1B69;
+$text-dark: #1A1A1A;
+$text-grey: #9CA3AF;
+$bg-light: #F8F9FE;
+
+/* Dark Mode Colors */
+$dark-bg-body: #121212;
+$dark-card-bg: #1E1E1E;
+$dark-text-white: #FFFFFF;
+$dark-text-grey: #A0A0A0;
+
+/* --- LIGHT MODE (DEFAULT) --- */
+
+.home-wrapper {
+  min-height: 100vh;
+  background-color: $bg-light;
+  padding-bottom: 100px; /* Space for bottom nav */
+}
+
+/* Header */
+.home-header {
+  background: linear-gradient(135deg, #2D1B69 0%, #1E1E2D 100%);
+  padding: 50px 24px 100px 24px; /* Extra bottom padding for overlap */
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  color: white;
+
+  .user-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .profile-info {
+      display: flex; gap: 12px; align-items: center;
+      img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); }
+      .text { 
+        display: flex; flex-direction: column; 
+        .sub { opacity: 0.8; font-size: 13px; }
+        .main { font-weight: 600; font-size: 16px; }
+      }
+    }
+
+    .notif-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+  }
+}
+
+/* Content Area (Overlapping) */
+.content-area {
+  padding: 0 24px;
+  margin-top: -80px; /* Pulls content UP over header */
+  position: relative;
+  z-index: 10;
+}
+
+/* Balance Card */
+.balance-card {
+  background: white;
+  border-radius: 30px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+
+  .top-label {
+    display: flex; justify-content: space-between; align-items: center;
+    color: $text-grey;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    margin-bottom: 10px;
+    i { cursor: pointer; font-size: 16px; }
+  }
+
+  .amount-display {
+    font-size: 36px;
+    font-weight: 700;
+    color: $primary-purple;
+    margin-bottom: 25px;
+    .hidden-dots { letter-spacing: 4px; font-size: 28px; }
+  }
+
+  .action-buttons {
+    display: flex; justify-content: space-between;
+    
+    .action-item {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      cursor: pointer;
+      
+      .icon-box {
+        width: 56px; height: 56px;
+        background: #F4F1FF; /* Light Purple BG */
+        color: #6F4CFF;
+        border-radius: 20px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 24px;
+        transition: transform 0.1s;
+      }
+      span { font-size: 12px; font-weight: 500; color: #555; }
+      
+      &:active .icon-box { transform: scale(0.95); }
+    }
+  }
+}
+
+/* Insight Banner */
+.insight-banner {
+  background: white;
+  border-radius: 20px;
+  padding: 16px;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+
+  .bulb { font-size: 20px; }
+  p { margin: 0; flex: 1; font-size: 13px; color: $text-dark; line-height: 1.4; }
+  .arrow { color: $text-grey; }
+}
+
+/* Transactions List */
+.transactions-list {
+  h3 { font-size: 18px; font-weight: 700; color: $text-dark; margin-bottom: 20px; }
+
+  .txn-item {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+
+    .left-side {
+      display: flex; gap: 16px; align-items: center;
+      
+      .logo-box {
+        width: 50px; height: 50px;
+        border-radius: 16px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 24px;
+      }
+
+      .info {
+        display: flex; flex-direction: column; gap: 4px;
+        .title { font-weight: 600; font-size: 15px; color: $text-dark; }
+        .desc { font-size: 12px; color: $text-grey; }
+      }
+    }
+
+    .right-side {
+      .txn-amount {
+        font-weight: 600; font-size: 15px;
+        color: #22C55E; /* Green for income */
+        
+        &.negative { color: $text-dark; } /* Black for expense in Light Mode */
+      }
+    }
+  }
+}
+
+/* Modal (Standard Styling) */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  z-index: 1000; display: flex; align-items: center; justify-content: center;
+  
+  .modal-content {
+    background: white; width: 85%; max-width: 320px;
+    border-radius: 24px; padding: 24px;
+    
+    .modal-header {
+      display: flex; justify-content: space-between; margin-bottom: 20px;
+      h3 { margin: 0; font-size: 20px; color: $text-dark; }
+      .close-btn { background: #F5F5F7; border: none; width: 32px; height: 32px; border-radius: 50%; }
+    }
+    
+    .input-wrapper {
+      background: $bg-light; padding: 16px; border-radius: 16px; display: flex; align-items: center; margin-bottom: 16px;
+      input { border: none; background: transparent; font-size: 24px; font-weight: 600; width: 100%; outline: none; }
+    }
+    
+    .quick-amounts { display: flex; gap: 8px; margin-bottom: 20px; button { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid #ddd; background: white; } }
+    .confirm-btn { width: 100%; padding: 16px; background: $primary-purple; color: white; border: none; border-radius: 16px; font-weight: 600; }
+  }
+}
+
+
+/* =========================================================
+   🛑 DARK MODE OVERRIDE (THE FIX)
+   ========================================================= */
+:host-context(.dark-theme) {
+  
+  /* 1. Global Background for this component */
+  .home-wrapper {
+    background-color: $dark-bg-body !important;
+  }
+
+  /* 2. Balance Card -> DARK GREY */
+  .balance-card {
+    background: $dark-card-bg !important;
+    box-shadow: none !important;
+    border: 1px solid rgba(255,255,255,0.05);
+
+    .amount-display { color: $dark-text-white !important; }
+    .top-label { color: $dark-text-grey !important; }
+
+    /* Action Buttons (Transfer/Withdraw) */
+    .action-item {
+      span { color: $dark-text-grey !important; }
+      
+      .icon-box {
+        /* Glass effect instead of solid white */
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: white !important;
+        border: 1px solid rgba(255,255,255,0.05);
+      }
+    }
+  }
+
+  /* 3. Insight Banner -> DARKER GREY */
+  .insight-banner {
+    background: #1E1E2D !important; /* Slightly bluish dark */
+    color: #E0E0E0 !important;
+    border: 1px solid rgba(255,255,255,0.05);
+    
+    p { color: #E0E0E0 !important; }
+    .arrow { color: white !important; }
+  }
+
+  /* 4. Transactions List -> WHITE TEXT */
+  .transactions-list {
+    h3 { color: $dark-text-white !important; }
+
+    .txn-item {
+      .left-side {
+        .logo-box {
+          /* Dim the bright backgrounds of logos */
+          filter: brightness(0.8);
+          /* OR force them dark: background: rgba(255,255,255,0.1) !important; */
+        }
+        .info {
+          .title { color: $dark-text-white !important; }
+          .desc { color: $dark-text-grey !important; }
+        }
+      }
+
+      .right-side {
+        .txn-amount {
+          /* Expenses turn White in Dark Mode (instead of Black) */
+          &.negative { color: $dark-text-white !important; }
+          /* Income stays Green */
+        }
+      }
+    }
+  }
+
+  /* 5. Modal Popup -> DARK */
+  .modal-content {
+    background: $dark-card-bg !important;
+    border: 1px solid rgba(255,255,255,0.1);
+    
+    .modal-header {
+      h3 { color: white !important; }
+      .close-btn { background: rgba(255,255,255,0.1) !important; color: white !important; }
+    }
+
+    .modal-body {
+      p { color: $dark-text-grey !important; }
+      .input-wrapper {
+        background: rgba(255,255,255,0.05) !important;
+        input { color: white !important; }
+        span { color: white !important; }
+      }
+      .quick-amounts button {
+        background: rgba(255,255,255,0.05) !important;
+        color: white !important;
+        border-color: transparent !important;
+      }
+    }
+  }
+}

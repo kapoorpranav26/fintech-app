@@ -1,0 +1,226 @@
+.card-page {
+  padding: 24px 24px 100px 24px;
+  background-color: #F8F9FE;
+  min-height: 100vh;
+}
+
+header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; margin-top: 10px;
+  h2 { font-size: 20px; color: #1A1A1A; margin: 0; }
+  .add-btn { background: white; border: none; width: 40px; height: 40px; border-radius: 12px; font-size: 20px; color: #1A1A1A; cursor: pointer; }
+}
+
+/* Realistic Card */
+.credit-card {
+  background: linear-gradient(135deg, #2D1B69 0%, #6F4CFF 100%);
+  border-radius: 24px;
+  padding: 24px;
+  color: white;
+  box-shadow: 0 20px 40px -10px rgba(45, 27, 105, 0.4);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  &.frozen {
+    filter: grayscale(100%);
+    opacity: 0.8;
+  }
+
+  .card-top {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;
+    .chip { font-size: 32px; opacity: 0.8; }
+    .bank-name { font-weight: 600; letter-spacing: 1px; }
+  }
+
+  .card-number {
+    font-size: 22px; font-family: monospace; letter-spacing: 2px; margin-bottom: 30px;
+    display: flex; gap: 15px;
+  }
+
+  .card-bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    .details {
+      display: flex; flex-direction: column; gap: 4px;
+      label { font-size: 10px; opacity: 0.7; text-transform: uppercase; }
+      span { font-weight: 600; font-size: 14px; }
+    }
+    .logo {
+      display: flex;
+      .circle { width: 30px; height: 30px; border-radius: 50%; opacity: 0.8; }
+      .red { background: #EB001B; }
+      .yellow { background: #F79E1B; margin-left: -15px; }
+    }
+  }
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: flex; justify-content: space-around; margin: 30px 0;
+  .action-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer;
+    .icon-box {
+      width: 50px; height: 50px; background: white; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; font-size: 22px; color: #555;
+      &.active { color: #FF0000; background: #FFF0F0; }
+    }
+    span { font-size: 12px; color: #555; }
+  }
+}
+
+/* Settings List */
+.settings-list {
+  h3 { font-size: 16px; margin-bottom: 16px; }
+  .setting-item {
+    background: white; padding: 16px; border-radius: 16px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    .left { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 14px; i { font-size: 20px; color: #6F4CFF; } }
+    
+    /* Custom Toggle Switch */
+    .toggle-switch {
+      width: 44px; height: 24px; background: #E0E0E0; border-radius: 12px; position: relative; cursor: pointer; transition: 0.3s;
+      .knob { width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+      &.on {
+        background: #2ECC71;
+        .knob { left: 22px; }
+      }
+    }
+  }
+}
+
+/* ... existing card styles ... */
+
+/* MODAL STYLES (Paste at bottom) */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; z-index: 999;
+  
+  .modal-content {
+    background: white; width: 85%; max-width: 320px; border-radius: 24px; padding: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s ease-out;
+
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+      h3 { margin: 0; font-size: 18px; color: #1A1A1A; }
+      .close-btn { background: #F5F5F7; border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
+    }
+
+    .modal-body {
+      .form-group input {
+        width: 100%; padding: 14px; margin-bottom: 12px; background: #F8F9FE; border: 1px solid transparent; border-radius: 12px; outline: none; font-size: 14px;
+        &:focus { border-color: #6F4CFF; background: white; }
+      }
+
+      .limits-group {
+        text-align: center; margin-bottom: 20px;
+        p { color: #888; margin-bottom: 5px; font-size: 14px; }
+        .limit-value { font-size: 32px; font-weight: 700; color: #2D1B69; margin-bottom: 15px; }
+        input[type=range] { width: 100%; accent-color: #6F4CFF; }
+      }
+
+      .save-btn {
+        width: 100%; padding: 16px; background: #2D1B69; color: white; border: none; border-radius: 16px; font-weight: 600; font-size: 15px; margin-top: 10px; cursor: pointer;
+        &:active { transform: scale(0.98); }
+      }
+    }
+  }
+}
+
+@keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+
+/* =========================================
+   🌙 DARK MODE OVERRIDES
+   ========================================= */
+:host-context(body.dark-theme) {
+  
+  /* 1. Main Background */
+  .card-page {
+    background-color: #121212 !important;
+  }
+
+  /* 2. Headers & Text */
+  header h2, 
+  .settings-list h3 {
+    color: white !important;
+  }
+
+  /* 3. Header Buttons (Add Button) */
+  header .add-btn {
+    background-color: #1E1E1E !important; /* Dark Grey */
+    color: white !important;
+  }
+
+  /* 4. Quick Actions (Freeze, PIN, Limits) */
+  .quick-actions .action-btn {
+    .icon-box {
+      background-color: #1E1E1E !important;
+      color: white !important;
+      border: 1px solid #333; /* Subtle border for definition */
+    }
+    span {
+      color: #AAAAAA !important; /* Muted text */
+    }
+    
+    /* Keep "Active" state red */
+    .icon-box.active {
+      background-color: #3d0000 !important;
+      color: #FF4444 !important;
+      border-color: #FF4444 !important;
+    }
+  }
+
+  /* 5. Settings List Items */
+  .setting-item {
+    background-color: #1E1E1E !important;
+    color: white !important;
+    
+    /* Icon color inside list */
+    .left i { color: #8B6DFF !important; } /* Lighter purple */
+    
+  /* --- PASTE THE NEW TOGGLE CODE HERE --- */
+    .toggle-switch {
+      background-color: #444 !important;
+      .knob {
+        left: 2px !important;
+        background-color: white !important;
+      }
+    }
+
+    .toggle-switch.on {
+      background-color: #2ECC71 !important;
+      .knob {
+        left: 2px !important;
+      }
+    }
+  }
+
+  /* 6. MODAL DARK MODE (Popup) */
+  .modal-content {
+    background-color: #1E1E1E !important;
+    border: 1px solid #333;
+
+    .modal-header h3 { color: white !important; }
+    
+    .close-btn {
+      background-color: #2C2C2C !important;
+      color: white !important;
+    }
+
+    /* Form Inputs inside Modal */
+    .modal-body {
+      input {
+        background-color: #2C2C2C !important;
+        color: white !important;
+        border: 1px solid #444;
+        &::placeholder { color: #888; }
+      }
+
+      /* Limit Text */
+      .limits-group p { color: #AAAAAA !important; }
+      .limits-group .limit-value { color: white !important; }
+    }
+  }
+   
+}
