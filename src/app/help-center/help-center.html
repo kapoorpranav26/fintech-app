@@ -1,0 +1,51 @@
+<div class="help-wrapper">
+  
+  <header class="header">
+    <button class="back-btn" routerLink="/profile">
+      <i class="ph ph-arrow-left"></i>
+    </button>
+    <h2>Help Center</h2>
+    <div class="placeholder"></div> </header>
+
+  <div class="search-section">
+    <h2>How can we help you?</h2>
+    <div class="search-box">
+      <i class="ph ph-magnifying-glass"></i>
+      <input type="text" placeholder="Search for topics...">
+    </div>
+  </div>
+
+  <div class="faq-list">
+    <div class="section-title">Common Questions</div>
+
+    <div 
+      class="faq-item" 
+      *ngFor="let faq of faqs; let i = index" 
+      [class.active]="faq.isOpen"
+      (click)="toggleFaq(i)"
+    >
+      <div class="faq-header">
+        <span>{{ faq.question }}</span>
+        <i class="ph ph-caret-down"></i>
+      </div>
+      <div class="faq-body">
+        <p>{{ faq.answer }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-section">
+    <div class="section-title">Still need help?</div>
+    <div class="contact-buttons">
+      <button class="contact-btn">
+        <i class="ph ph-chat-circle-text"></i>
+        <span>Live Chat</span>
+      </button>
+      <button class="contact-btn outline">
+        <i class="ph ph-envelope-simple"></i>
+        <span>Email Us</span>
+      </button>
+    </div>
+  </div>
+
+</div>

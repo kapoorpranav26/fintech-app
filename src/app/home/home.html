@@ -1,0 +1,105 @@
+<div class="home-wrapper">
+  
+  <header class="home-header">
+    <div class="user-row">
+      <div class="profile-info">
+        <img src="https://i.scdn.co/image/ab676161000051748a4c60d0eebe893f72e42979" alt="User">
+        <div class="text">
+          <span class="sub">Hello User!</span>
+          <span class="main">Welcome back</span>
+        </div>
+      </div>
+      <button class="notif-btn">
+        <i class="ph ph-bell"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="content-area">
+    
+    <div class="balance-card">
+      <div class="top-label">
+        <span>TOTAL BALANCE</span>
+        <i class="ph" 
+           [class.ph-eye]="!isBalanceHidden" 
+           [class.ph-eye-slash]="isBalanceHidden" 
+           (click)="toggleBalance()">
+        </i>
+      </div>
+
+      <div class="amount-display">
+        <span *ngIf="!isBalanceHidden">${{ balance | number:'1.2-2' }}</span>
+        <span *ngIf="isBalanceHidden" class="hidden-dots">••••••</span>
+      </div>
+      
+      <div class="action-buttons">
+        <div class="action-item" (click)="openModal('transfer')"> 
+          <div class="icon-box"><i class="ph ph-paper-plane-right"></i></div>
+          <span>Transfer</span>
+        </div>
+        <div class="action-item" (click)="openModal('withdraw')"> 
+          <div class="icon-box"><i class="ph ph-bank"></i></div>
+          <span>Withdraw</span>
+        </div>
+        <div class="action-item" (click)="openModal('topup')"> 
+          <div class="icon-box"><i class="ph ph-wallet"></i></div>
+          <span>Top up</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-banner">
+      <div class="bulb">💡</div>
+      <p>Check your <strong>Financial Insight</strong> for June!</p>
+      <i class="ph ph-caret-right arrow"></i>
+    </div>
+
+    <div class="transactions-list">
+      <h3>Recent Transactions</h3>
+      
+      <div class="txn-item" *ngFor="let t of transactions">
+        <div class="left-side">
+          <div class="logo-box" [style.background]="t.bg" [style.color]="t.color">
+            <i class="ph" [ngClass]="t.icon"></i>
+          </div>
+          <div class="info">
+            <span class="title">{{ t.name }}</span>
+            <span class="desc">{{ t.desc }}</span>
+          </div>
+        </div>
+        
+        <div class="right-side">
+          <span class="txn-amount" [class.negative]="t.amount < 0">
+            {{ t.amount > 0 ? '+' : '' }}${{ t.amount | number:'1.2-2' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="modal-overlay" *ngIf="activeModal" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ activeModal | titlecase }}</h3>
+        <button class="close-btn" (click)="closeModal()"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>Enter amount to {{ activeModal }}:</p>
+        <div class="input-wrapper">
+          <span>$</span>
+          <input type="number" [(ngModel)]="transactionAmount" placeholder="0.00" autofocus>
+        </div>
+        <div class="quick-amounts">
+          <button (click)="transactionAmount = 10">$10</button>
+          <button (click)="transactionAmount = 50">$50</button>
+          <button (click)="transactionAmount = 100">$100</button>
+        </div>
+        <button class="confirm-btn" (click)="confirmTransaction()">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

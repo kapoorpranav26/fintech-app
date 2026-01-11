@@ -1,0 +1,48 @@
+/* Global Variables for a Rich UI */
+:root {
+  --primary-dark: #1F1D2B;
+  --primary-gradient: linear-gradient(135deg, #2D1B69 0%, #1E1E2D 100%);
+  --accent-purple: #6F4CFF;
+  --bg-light: #F8F9FE;
+  --text-dark: #1A1A1A;
+}
+
+ .mobile-container{
+    background-color: #f8f9fe !important;
+  }
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar { width: 0px; }
+body.dark-theme{
+    .toggle-switch.on .knob {
+    transform: translateX(20px);
+  }
+
+  .tab-switcher {
+    background-color: #1E1E1E !important;
+    .tab {
+      color: #888 !important; 
+      &.active {
+        background-color: #2C2C2C !important;
+        color: white !important;
+      }
+    }
+  }
+
+    .bottom-nav {
+    background-color: #1E1E1E !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+    .mobile-container{
+    background-color: #121212 !important;
+  }
+}

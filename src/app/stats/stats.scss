@@ -1,0 +1,179 @@
+.stats-container {
+  padding: 24px 24px 120px 24px;
+  background: #F8F9FE;
+  min-height: 100vh;
+}
+
+/* Header & Date Picker */
+.stats-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; margin-top: 10px;
+  h2 { font-size: 18px; margin: 0; font-weight: 700; color: #1A1A1A; }
+  .icon-btn { background: none; border: none; font-size: 24px; color: #1A1A1A; cursor: pointer; }
+  
+  .date-wrapper {
+    position: relative; /* For dropdown positioning */
+    .date-selector {
+      background: white; border: 1px solid #EBEBEB; padding: 10px 16px; border-radius: 14px;
+      font-size: 13px; font-weight: 600; color: #555; display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03); cursor: pointer;
+    }
+    
+    .date-dropdown {
+      position: absolute; top: 110%; right: 0; width: 140px;
+      background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      z-index: 10; overflow: hidden; padding: 5px;
+      .month-item {
+        padding: 10px; font-size: 13px; color: #555; font-weight: 500; border-radius: 8px; cursor: pointer;
+        &:hover { background: #F8F9FE; color: #2D1B69; }
+      }
+    }
+  }
+}
+
+/* iOS Style Tabs */
+.tab-switcher {
+  background: #EBEBF0; padding: 4px; border-radius: 16px; display: flex; margin-bottom: 20px;
+  .tab {
+    flex: 1; text-align: center; padding: 12px; font-size: 13px; font-weight: 600; color: #9CA3AF; border-radius: 12px; cursor: pointer; transition: all 0.3s ease;
+    &.active { background: white; color: #2D1B69; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+  }
+}
+
+/* NEW: Overview Section */
+.overview-section {
+  display: flex; gap: 12px; margin-bottom: 30px;
+  .stat-card {
+    flex: 1; padding: 12px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;
+    .icon { font-size: 20px; margin-bottom: 4px; }
+    .info {
+      display: flex; flex-direction: column;
+      .label { font-size: 11px; opacity: 0.7; color: #1A1A1A; font-weight: 600; }
+      .val { font-size: 14px; font-weight: 700; }
+    }
+  }
+}
+
+/* Chart Positioning */
+.chart-section {
+  display: flex; justify-content: center; margin-bottom: 40px;
+  .chart-wrapper {
+    position: relative; height: 240px; width: 240px;
+    .chart-center {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      text-align: center; display: flex; flex-direction: column;
+      .label { font-size: 10px; color: #9CA3AF; letter-spacing: 1.5px; margin-bottom: 4px; }
+      .value { font-size: 24px; font-weight: 700; color: #2D1B69; }
+    }
+  }
+}
+
+/* Breakdown List */
+.breakdown-list {
+  .list-header { margin-bottom: 16px; h3 { font-size: 16px; color: #1A1A1A; margin: 0; } }
+  .list-item {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    background: white; padding: 16px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    .item-left {
+      .item-info {
+        display: flex; flex-direction: column; gap: 4px;
+        .name { font-weight: 600; font-size: 14px; color: #1A1A1A; }
+        .amount { font-size: 13px; color: #9CA3AF; }
+      }
+    }
+    .percent-tag { padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; }
+  }
+}
+
+/* =========================================
+   🌙 DARK MODE FOR STATS PAGE
+   ========================================= */
+:host-context(body.dark-theme) {
+  
+  /* 1. Main Background */
+  .stats-container {
+    background-color: #121212 !important;
+  }
+
+  /* 2. Text Colors (Header & Chart Center) */
+  .stats-header h2,
+  .chart-center .value,
+  .list-header h3 {
+    color: white !important;
+  }
+  
+  /* 3. Header Controls (Back Button & Date) */
+  .stats-header {
+    .icon-btn { color: white !important; }
+
+    .date-selector {
+      background-color: #1E1E1E !important; /* Dark Grey Box */
+      color: white !important;
+      border: 1px solid #333;
+      i { color: white !important; }
+    }
+
+    /* The Dropdown Menu */
+    .date-dropdown {
+      background-color: #1E1E1E !important;
+      border: 1px solid #333;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5); /* Stronger shadow for dark mode */
+      
+      .month-item {
+        color: #AAAAAA;
+        &:hover {
+          background-color: #333;
+          color: white;
+        }
+      }
+    }
+  }
+
+  /* 4. Tab Switcher */
+  .tab-switcher {
+    background-color: #1E1E1E !important;
+    .tab {
+      color: #666; /* Inactive Text */
+      &.active {
+        background-color: #333 !important; /* Active Tab Background */
+        color: white !important;
+      }
+    }
+  }
+
+  /* 5. OVERVIEW CARDS (Fixing the Inline Styles) */
+  .overview-section .stat-card {
+    /* override the [style.background] from TS */
+    background: #1E1E1E !important; 
+    border: 1px solid #333;
+
+    .label {
+      color: #AAAAAA !important;
+    }
+
+    /* Force the values/icons to be white, 
+       because the original dark-blue text is invisible on black */
+    .val, .icon {
+      color: white !important; 
+      /* Optional: preserve the original color but make it glow */
+      /* filter: brightness(2); */ 
+    }
+  }
+
+  /* 6. Breakdown List & Percent Tags */
+  .list-item {
+    background-color: #1E1E1E !important;
+    border: 1px solid #333;
+    box-shadow: none !important;
+
+    .item-left .item-info .name { color: white !important; }
+    .item-left .item-info .amount { color: #888 !important; }
+
+    /* The Percent Tag (e.g. 50%) */
+    .percent-tag {
+      /* Override the pastel background */
+      background: #333 !important; 
+      /* Override the dark text color */
+      color: white !important; 
+    }
+  }
+}

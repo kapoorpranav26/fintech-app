@@ -1,0 +1,29 @@
+<div class="mobile-container">
+  
+  <router-outlet></router-outlet>
+
+  <nav class="bottom-nav" *ngIf="showNavBar()">
+    
+    <div class="nav-item" routerLink="/home" routerLinkActive="active">
+      <i class="ph ph-house"></i><span>Home</span>
+    </div>
+
+    <div class="nav-item" routerLink="/card" routerLinkActive="active">
+      <i class="ph ph-credit-card"></i><span>Card</span>
+    </div>
+    
+    <div class="scan-wrapper" routerLink="/scan">
+      <div class="scan-btn"><i class="ph ph-scan"></i></div>
+    </div>
+
+    <div class="nav-item" routerLink="/stats" routerLinkActive="active">
+      <i class="ph ph-chart-bar"></i><span>Stats</span>
+    </div>
+
+    <div class="nav-item" routerLink="/profile" routerLinkActive="active">
+      <i class="ph ph-user"></i><span>Profile</span>
+    </div>
+
+  </nav>
+
+</div>
