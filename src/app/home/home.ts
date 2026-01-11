@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms'; // Import this for input fields
 })
 export class HomeComponent {
   balance = 41379.00;
-
+  isMenuOpen = false;
   isBalanceHidden = false;
 
   toggleBalance() {
@@ -80,7 +80,14 @@ export class HomeComponent {
   toggleNotifications() {
     this.isNotificationsOpen = !this.isNotificationsOpen;
   }
-
+toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+    
+    // Optional: Close notification dropdown if it's open
+    if (this.isMenuOpen) {
+      this.isNotificationsOpen = false; 
+    }
+  }
   markAllRead() {
     this.unreadCount = 0;
     // Optional: Close menu after clearing
