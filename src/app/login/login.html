@@ -29,7 +29,7 @@
     <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
 
     <div class="actions">
-      <a href="#" class="forgot">Forgot Password?</a>
+      <a routerLink="/forgot-password" class="forgot" style="cursor: pointer; text-decoration: none; font-weight: 600;">Forgot Password?</a>
     </div>
 
     <button type="submit" class="login-btn">
@@ -39,7 +39,7 @@
   </form>
 
   <div class="footer">
-    <p>Don't have an account? <span>Sign Up</span></p>
+    <p>Don't have an account? <a routerLink="/signup" style="color: #6F4CFF; cursor: pointer; text-decoration: none; font-weight: 600;">Sign Up</a></p>
   </div>
 
 </div>
