@@ -14,7 +14,7 @@
 
   /* DARK MODE OVERRIDE */
   /* This selector works if .dark-mode is on this element OR a parent */
-  &.dark-mode, .dark-mode & {
+  &.dark-theme, .dark-theme & {
     background: #121212; /* Matches the dark body background */
     box-shadow: none; /* Cleaner look in dark mode */
   }
@@ -42,7 +42,7 @@
   transition: background 0.3s ease, box-shadow 0.3s ease, border-top 0.3s ease;
 
   /* DARK MODE OVERRIDE */
-  .dark-mode & {
+  .dark-theme & {
     background: rgba(30, 30, 30, 0.95); /* Dark Glass */
     box-shadow: 0 -10px 40px rgba(0,0,0,0.5); /* Deeper shadow */
     border-top: 1px solid rgba(255,255,255,0.05); /* Subtle definition */

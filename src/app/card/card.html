@@ -1,35 +1,60 @@
 <div class="card-page">
   <header>
     <h2>My Cards</h2>
-    <button class="add-btn" (click)="openModal('add')">
+    
+    <div class="header-actions">
+    
+    <button class="icon-btn delete" (click)="removeCurrentCard()">
+      <i class="ph ph-trash"></i>
+    </button>
+
+    <button class="icon-btn add" (click)="openModal('add')">
       <i class="ph ph-plus"></i>
     </button>
+    </div>
   </header>
 
-  <div class="credit-card" [class.frozen]="isFrozen">
-    <div class="card-top">
-      <i class="ph ph-asterisk-simple chip"></i>
-      <span class="bank-name">NeoBank</span>
-    </div>
+  <div class="carousel-container">
     
-    <div class="card-number">
-      <span>5412</span> <span>7512</span> <span>3412</span> <span>3456</span>
+    <button class="nav-btn prev" (click)="prevCard()">
+      <i class="ph ph-caret-left"></i>
+    </button>
+
+    <div class="credit-card" [class.frozen]="isFrozen" [style.background]="currentCard.bg">
+      <div class="card-top">
+        <i class="ph ph-asterisk-simple chip"></i>
+        <span class="bank-name">{{ currentCard.bank }}</span>
+      </div>
+      
+      <div class="card-number">
+        {{ currentCard.number }}
+      </div>
+
+      <div class="card-bottom">
+        <div class="details">
+          <label>Card Holder</label>
+          <span>{{ currentCard.holder }}</span>
+        </div>
+        <div class="details">
+          <label>Expires</label>
+          <span>{{ currentCard.expiry }}</span>
+        </div>
+        <div class="logo">
+          <div class="circle red"></div>
+          <div class="circle yellow"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="card-bottom">
-      <div class="details">
-        <label>Card Holder</label>
-        <span>KARAN A.</span>
-      </div>
-      <div class="details">
-        <label>Expires</label>
-        <span>12/28</span>
-      </div>
-      <div class="logo">
-        <div class="circle red"></div>
-        <div class="circle yellow"></div>
-      </div>
-    </div>
+    <button class="nav-btn next" (click)="nextCard()">
+      <i class="ph ph-caret-right"></i>
+    </button>
+
+  </div>
+
+  <div class="dots">
+    <span *ngFor="let c of cards; let i = index" 
+          [class.active]="i === activeIndex"></span>
   </div>
 
   <div class="quick-actions">

@@ -1,18 +1,95 @@
+/* =========================================
+   LIGHT MODE (DEFAULT)
+   ========================================= */
+
 .card-page {
   padding: 24px 24px 100px 24px;
   background-color: #F8F9FE;
   min-height: 100vh;
 }
 
+/* --- HEADER ACTIONS --- */
 header {
-  display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; margin-top: 10px;
+  display: flex; justify-content: space-between; align-items: center; 
+  margin-bottom: 30px; margin-top: 10px;
+  
   h2 { font-size: 20px; color: #1A1A1A; margin: 0; }
-  .add-btn { background: white; border: none; width: 40px; height: 40px; border-radius: 12px; font-size: 20px; color: #1A1A1A; cursor: pointer; }
+
+  .header-actions {
+    display: flex; gap: 10px; 
+
+    .icon-btn {
+      width: 40px; height: 40px; 
+      border-radius: 12px; 
+      border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; 
+      cursor: pointer;
+      transition: transform 0.1s;
+      
+      &:active { transform: scale(0.95); }
+      
+      /* Add Button Style */
+      &.add { background: white; color: #1A1A1A; }
+      
+      /* Delete Button Style */
+      &.delete { background: #FFF0F0; color: #FF3B30; }
+    }
+  }
 }
 
-/* Realistic Card */
+/* --- CAROUSEL WRAPPER --- */
+.carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  
+  .credit-card {
+    flex: 1; /* Card fills space */
+    min-height: 220px;
+    transition: background 0.5s ease; 
+  }
+
+  /* Navigation Arrows */
+  .nav-btn {
+    background: white;
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    color: #2D1B69;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    flex-shrink: 0; 
+
+    &:active { transform: scale(0.9); }
+  }
+}
+
+/* --- DOTS INDICATOR --- */
+.dots {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 30px;
+  
+  span {
+    width: 8px; height: 8px;
+    background: #E0E0E0;
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+  
+  span.active {
+    background: #6F4CFF;
+    width: 24px; 
+    border-radius: 4px;
+  }
+}
+
+/* --- REALISTIC CARD --- */
 .credit-card {
-  background: linear-gradient(135deg, #2D1B69 0%, #6F4CFF 100%);
+  /* Bg is dynamic now */
   border-radius: 24px;
   padding: 24px;
   color: white;
@@ -53,7 +130,7 @@ header {
   }
 }
 
-/* Quick Actions */
+/* --- QUICK ACTIONS --- */
 .quick-actions {
   display: flex; justify-content: space-around; margin: 30px 0;
   .action-btn {
@@ -67,7 +144,7 @@ header {
   }
 }
 
-/* Settings List */
+/* --- SETTINGS LIST --- */
 .settings-list {
   h3 { font-size: 16px; margin-bottom: 16px; }
   .setting-item {
@@ -75,10 +152,23 @@ header {
     display: flex; justify-content: space-between; align-items: center;
     .left { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 14px; i { font-size: 20px; color: #6F4CFF; } }
     
-    /* Custom Toggle Switch */
     .toggle-switch {
-      width: 44px; height: 24px; background: #E0E0E0; border-radius: 12px; position: relative; cursor: pointer; transition: 0.3s;
-      .knob { width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+      width: 44px;
+      height: 24px;
+      background: #E0E0E0;
+      border-radius: 12px; 
+      position: relative; 
+      cursor: pointer; 
+      transition: 0.3s;
+      .knob { width: 20px; 
+        height: 20px; 
+        background: white; 
+        border-radius: 50%; 
+        position: absolute; 
+        top: 2px; 
+        left: 2px; 
+        transition: 0.3s; 
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
       &.on {
         background: #2ECC71;
         .knob { left: 22px; }
@@ -87,16 +177,18 @@ header {
   }
 }
 
-/* ... existing card styles ... */
-
-/* MODAL STYLES (Paste at bottom) */
+/* --- MODAL STYLES --- */
 .modal-overlay {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px);
   display: flex; align-items: center; justify-content: center; z-index: 999;
   
   .modal-content {
-    background: white; width: 85%; max-width: 320px; border-radius: 24px; padding: 24px;
+    background: white;
+    width: 90%;
+    max-width: 320px;
+    border-radius: 24px;
+    padding: 24px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.2);
     animation: slideUp 0.3s ease-out;
 
@@ -107,8 +199,18 @@ header {
     }
 
     .modal-body {
+      /* CRITICAL FIX FOR INPUTS */
       .form-group input {
-        width: 100%; padding: 14px; margin-bottom: 12px; background: #F8F9FE; border: 1px solid transparent; border-radius: 12px; outline: none; font-size: 14px;
+        width: 100%;
+        box-sizing: border-box !important; 
+        max-width: 100%;
+        padding: 14px; 
+        margin-bottom: 12px; 
+        background: #F8F9FE; 
+        border: 1px solid transparent; 
+        border-radius: 12px; 
+        outline: none; 
+        font-size: 14px;
         &:focus { border-color: #6F4CFF; background: white; }
       }
 
@@ -135,35 +237,35 @@ header {
    ========================================= */
 :host-context(body.dark-theme) {
   
-  /* 1. Main Background */
-  .card-page {
-    background-color: #121212 !important;
+  .card-page { background-color: #121212 !important; }
+  
+  header h2, .settings-list h3 { color: white !important; }
+
+  /* Header Buttons */
+  header .header-actions .icon-btn {
+    &.add { background-color: #1E1E1E !important; color: white !important; }
+    &.delete { background-color: #3d0000 !important; color: #FF4444 !important; }
   }
 
-  /* 2. Headers & Text */
-  header h2, 
-  .settings-list h3 {
+  /* Nav Arrows */
+  .nav-btn {
+    background: #1E1E1E !important;
     color: white !important;
+    border: 1px solid #333;
   }
+  
+  /* Dots */
+  .dots span { background: #333; }
+  .dots span.active { background: #8B6DFF; }
 
-  /* 3. Header Buttons (Add Button) */
-  header .add-btn {
-    background-color: #1E1E1E !important; /* Dark Grey */
-    color: white !important;
-  }
-
-  /* 4. Quick Actions (Freeze, PIN, Limits) */
+  /* Quick Actions */
   .quick-actions .action-btn {
     .icon-box {
       background-color: #1E1E1E !important;
       color: white !important;
-      border: 1px solid #333; /* Subtle border for definition */
+      border: 1px solid #333;
     }
-    span {
-      color: #AAAAAA !important; /* Muted text */
-    }
-    
-    /* Keep "Active" state red */
+    span { color: #AAAAAA !important; }
     .icon-box.active {
       background-color: #3d0000 !important;
       color: #FF4444 !important;
@@ -171,56 +273,41 @@ header {
     }
   }
 
-  /* 5. Settings List Items */
+  /* Settings */
   .setting-item {
     background-color: #1E1E1E !important;
     color: white !important;
+    .left i { color: #8B6DFF !important; }
     
-    /* Icon color inside list */
-    .left i { color: #8B6DFF !important; } /* Lighter purple */
-    
-  /* --- PASTE THE NEW TOGGLE CODE HERE --- */
     .toggle-switch {
       background-color: #444 !important;
-      .knob {
-        left: 2px !important;
-        background-color: white !important;
-      }
+      .knob { left: 2px !important; 
+      background-color: white !important; }
     }
-
     .toggle-switch.on {
       background-color: #2ECC71 !important;
-      .knob {
-        left: 2px !important;
-      }
+      .knob { left: 2px !important; }
     }
   }
 
-  /* 6. MODAL DARK MODE (Popup) */
+  /* Modal */
   .modal-content {
     background-color: #1E1E1E !important;
     border: 1px solid #333;
 
     .modal-header h3 { color: white !important; }
-    
-    .close-btn {
-      background-color: #2C2C2C !important;
-      color: white !important;
-    }
+    .close-btn { background-color: #2C2C2C !important; color: white !important; }
 
-    /* Form Inputs inside Modal */
     .modal-body {
       input {
         background-color: #2C2C2C !important;
         color: white !important;
         border: 1px solid #444;
+        box-sizing: border-box !important;
         &::placeholder { color: #888; }
       }
-
-      /* Limit Text */
       .limits-group p { color: #AAAAAA !important; }
       .limits-group .limit-value { color: white !important; }
     }
   }
-   
 }

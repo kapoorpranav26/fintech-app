@@ -72,4 +72,24 @@ export class HomeComponent {
 
     this.closeModal();
   }
+
+  showNotifications = false;
+
+  // 2. Dummy Notification Data
+  notifications = [
+    { title: 'Payment Received', desc: 'Received $500 from John', time: '2 min ago', icon: 'ph-check-circle', color: '#22C55E' },
+    { title: 'New Feature', desc: 'Check out the new stats page', time: '1 hr ago', icon: 'ph-star', color: '#6F4CFF' },
+    { title: 'Security Alert', desc: 'New login from iPhone 13', time: '5 hrs ago', icon: 'ph-warning', color: '#FF3B30' }
+  ];
+
+  // 3. Toggle the dropdown
+  toggleNotifications() {
+    this.showNotifications = !this.showNotifications;
+  }
+
+  // 4. Clear notifications (optional action)
+  clearNotifications() {
+    this.notifications = [];
+    this.showNotifications = false;
+  }
 }

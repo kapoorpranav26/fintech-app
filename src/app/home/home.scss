@@ -1,4 +1,6 @@
-/* --- VARIABLES --- */
+/* =========================================
+   VARIABLES
+   ========================================= */
 $primary-purple: #2D1B69;
 $text-dark: #1A1A1A;
 $text-grey: #9CA3AF;
@@ -10,15 +12,19 @@ $dark-card-bg: #1E1E1E;
 $dark-text-white: #FFFFFF;
 $dark-text-grey: #A0A0A0;
 
-/* --- LIGHT MODE (DEFAULT) --- */
+
+/* =========================================
+   LIGHT MODE (DEFAULT STYLES)
+   ========================================= */
 
 .home-wrapper {
   min-height: 100vh;
   background-color: $bg-light;
   padding-bottom: 100px; /* Space for bottom nav */
+  transition: background-color 0.3s ease;
 }
 
-/* Header */
+/* --- HEADER --- */
 .home-header {
   background: linear-gradient(135deg, #2D1B69 0%, #1E1E2D 100%);
   padding: 50px 24px 100px 24px; /* Extra bottom padding for overlap */
@@ -33,27 +39,111 @@ $dark-text-grey: #A0A0A0;
 
     .profile-info {
       display: flex; gap: 12px; align-items: center;
-      img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); }
+      img { 
+        width: 48px; height: 48px; 
+        border-radius: 50%; 
+        border: 2px solid rgba(255,255,255,0.2); 
+        object-fit: cover;
+      }
       .text { 
         display: flex; flex-direction: column; 
         .sub { opacity: 0.8; font-size: 13px; }
         .main { font-weight: 600; font-size: 16px; }
       }
     }
+  }
+}
 
-    .notif-btn {
-      background: rgba(255,255,255,0.1);
-      border: none;
-      width: 40px; height: 40px;
-      border-radius: 12px;
-      color: white;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
+/* --- NOTIFICATIONS (NEW ADDITION) --- */
+.notification-wrapper {
+  position: relative;
+  z-index: 200; /* Ensures dropdown sits on top of everything */
+
+  .notif-btn {
+    background: rgba(255,255,255,0.1); 
+    border: none; 
+    width: 40px; height: 40px; 
+    border-radius: 12px; 
+    color: white; 
+    display: flex; align-items: center; justify-content: center; 
+    font-size: 20px; 
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+
+    &:hover {
+      background: rgba(255,255,255,0.2);
+      i { animation: bell-ring 0.5s ease-in-out both; }
+    }
+
+    .badge {
+      position: absolute; top: 8px; right: 8px;
+      width: 8px; height: 8px;
+      background: #FF3B30;
+      border-radius: 50%;
+      border: 2px solid #2D1B69;
+      box-shadow: 0 0 5px rgba(255, 59, 48, 0.8);
+    }
+  }
+
+  /* The Dropdown Menu */
+  .notif-dropdown {
+    position: absolute;
+    top: 55px; right: 0;
+    width: 280px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    padding: 16px;
+    animation: slideDown 0.2s ease-out;
+    cursor: default;
+
+    .dropdown-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+      span { font-weight: 700; color: #1A1A1A; font-size: 14px; }
+      small { color: #6F4CFF; font-size: 12px; cursor: pointer; font-weight: 600; }
+    }
+
+    .notif-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      
+      &:last-child { border-bottom: none; }
+
+      .icon { font-size: 20px; margin-top: 2px; }
+      .text {
+        display: flex; flex-direction: column; flex: 1; gap: 2px;
+        .title { font-size: 13px; font-weight: 600; color: #1A1A1A; }
+        .desc { font-size: 11px; color: $text-grey; line-height: 1.3; }
+      }
+      .time { font-size: 10px; color: $text-grey; white-space: nowrap; }
+    }
+
+    .empty-state {
+      text-align: center; color: $text-grey; font-size: 13px; padding: 20px 0;
     }
   }
 }
 
-/* Content Area (Overlapping) */
+/* Animations */
+@keyframes bell-ring {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(15deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(5deg); }
+  80% { transform: rotate(-5deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* --- CONTENT AREA (Overlapping) --- */
 .content-area {
   padding: 0 24px;
   margin-top: -80px; /* Pulls content UP over header */
@@ -61,7 +151,7 @@ $dark-text-grey: #A0A0A0;
   z-index: 10;
 }
 
-/* Balance Card */
+/* --- BALANCE CARD --- */
 .balance-card {
   background: white;
   border-radius: 30px;
@@ -108,7 +198,7 @@ $dark-text-grey: #A0A0A0;
   }
 }
 
-/* Insight Banner */
+/* --- INSIGHT BANNER --- */
 .insight-banner {
   background: white;
   border-radius: 20px;
@@ -122,7 +212,7 @@ $dark-text-grey: #A0A0A0;
   .arrow { color: $text-grey; }
 }
 
-/* Transactions List */
+/* --- TRANSACTIONS LIST --- */
 .transactions-list {
   h3 { font-size: 18px; font-weight: 700; color: $text-dark; margin-bottom: 20px; }
 
@@ -158,7 +248,7 @@ $dark-text-grey: #A0A0A0;
   }
 }
 
-/* Modal (Standard Styling) */
+/* --- MODAL (POPUP) --- */
 .modal-overlay {
   position: fixed; inset: 0;
   background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
@@ -175,27 +265,47 @@ $dark-text-grey: #A0A0A0;
     }
     
     .input-wrapper {
-      background: $bg-light; padding: 16px; border-radius: 16px; display: flex; align-items: center; margin-bottom: 16px;
+      background: $bg-light; padding: 16px; border-radius: 16px; 
+      display: flex; align-items: center; margin-bottom: 16px;
       input { border: none; background: transparent; font-size: 24px; font-weight: 600; width: 100%; outline: none; }
     }
     
-    .quick-amounts { display: flex; gap: 8px; margin-bottom: 20px; button { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid #ddd; background: white; } }
-    .confirm-btn { width: 100%; padding: 16px; background: $primary-purple; color: white; border: none; border-radius: 16px; font-weight: 600; }
+    .quick-amounts { 
+      display: flex; gap: 8px; margin-bottom: 20px; 
+      button { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid #ddd; background: white; } 
+    }
+    .confirm-btn { 
+      width: 100%; padding: 16px; 
+      background: $primary-purple; color: white; 
+      border: none; border-radius: 16px; font-weight: 600; 
+    }
   }
 }
 
 
 /* =========================================================
-   🛑 DARK MODE OVERRIDE (THE FIX)
+   🛑 DARK MODE OVERRIDE
    ========================================================= */
 :host-context(.dark-theme) {
   
-  /* 1. Global Background for this component */
+  /* 1. Global Background */
   .home-wrapper {
     background-color: $dark-bg-body !important;
   }
 
-  /* 2. Balance Card -> DARK GREY */
+  /* 2. Notification Dropdown (NEW) */
+  .notif-dropdown {
+    background: $dark-card-bg !important;
+    border: 1px solid rgba(255,255,255,0.1);
+    
+    .dropdown-header span { color: white !important; }
+    .notif-item { 
+      border-bottom-color: rgba(255,255,255,0.1) !important;
+      .text .title { color: white !important; }
+    }
+  }
+
+  /* 3. Balance Card */
   .balance-card {
     background: $dark-card-bg !important;
     box-shadow: none !important;
@@ -204,12 +314,9 @@ $dark-text-grey: #A0A0A0;
     .amount-display { color: $dark-text-white !important; }
     .top-label { color: $dark-text-grey !important; }
 
-    /* Action Buttons (Transfer/Withdraw) */
     .action-item {
       span { color: $dark-text-grey !important; }
-      
       .icon-box {
-        /* Glass effect instead of solid white */
         background: rgba(255, 255, 255, 0.1) !important;
         color: white !important;
         border: 1px solid rgba(255,255,255,0.05);
@@ -217,9 +324,9 @@ $dark-text-grey: #A0A0A0;
     }
   }
 
-  /* 3. Insight Banner -> DARKER GREY */
+  /* 4. Insight Banner */
   .insight-banner {
-    background: #1E1E2D !important; /* Slightly bluish dark */
+    background: #1E1E2D !important;
     color: #E0E0E0 !important;
     border: 1px solid rgba(255,255,255,0.05);
     
@@ -227,34 +334,25 @@ $dark-text-grey: #A0A0A0;
     .arrow { color: white !important; }
   }
 
-  /* 4. Transactions List -> WHITE TEXT */
+  /* 5. Transactions List */
   .transactions-list {
     h3 { color: $dark-text-white !important; }
 
     .txn-item {
-      .left-side {
-        .logo-box {
-          /* Dim the bright backgrounds of logos */
-          filter: brightness(0.8);
-          /* OR force them dark: background: rgba(255,255,255,0.1) !important; */
-        }
-        .info {
-          .title { color: $dark-text-white !important; }
-          .desc { color: $dark-text-grey !important; }
-        }
+      .left-side .logo-box {
+        filter: brightness(0.8);
       }
-
-      .right-side {
-        .txn-amount {
-          /* Expenses turn White in Dark Mode (instead of Black) */
-          &.negative { color: $dark-text-white !important; }
-          /* Income stays Green */
-        }
+      .left-side .info {
+        .title { color: $dark-text-white !important; }
+        .desc { color: $dark-text-grey !important; }
+      }
+      .right-side .txn-amount.negative { 
+        color: $dark-text-white !important; 
       }
     }
   }
 
-  /* 5. Modal Popup -> DARK */
+  /* 6. Modal Popup */
   .modal-content {
     background: $dark-card-bg !important;
     border: 1px solid rgba(255,255,255,0.1);
