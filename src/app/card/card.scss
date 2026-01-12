@@ -235,11 +235,11 @@ header {
 /* =========================================
    🌙 DARK MODE OVERRIDES
    ========================================= */
-:host-context(body.dark-theme) {
+:host-context(.dark-theme) {
   
   .card-page { background-color: #121212 !important; }
   
-  header h2, .settings-list h3 { color: white !important; }
+  header h1, .settings-list h3 { color: white !important; }
 
   /* Header Buttons */
   header .header-actions .icon-btn {
@@ -311,3 +311,4 @@ header {
     }
   }
 }
+

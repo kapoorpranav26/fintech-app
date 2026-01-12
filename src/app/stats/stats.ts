@@ -7,7 +7,7 @@ import { ChartConfiguration, ChartData, ChartType } from 'chart.js';
 @Component({
   selector: 'app-stats',
   standalone: true,
-  imports: [CommonModule, RouterLink, BaseChartDirective],
+  imports: [CommonModule, BaseChartDirective],
   templateUrl: './stats.html',
   styleUrls: ['./stats.scss']
 })

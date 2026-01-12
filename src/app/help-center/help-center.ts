@@ -1,13 +1,21 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms'; // Needed for the search input binding
 
 @Component({
   selector: 'app-help-center',
+  standalone: true,
+  imports: [CommonModule, RouterLink, FormsModule],
   templateUrl: './help-center.html',
   styleUrls: ['./help-center.scss']
 })
 export class HelpCenterComponent {
   
-  // Example FAQ Data
+  // Search variable bound to the input
+  searchText = '';
+
+  // The full list of questions
   faqs = [
     {
       question: 'How do I top up my card?',
@@ -28,16 +36,33 @@ export class HelpCenterComponent {
       question: 'Can I use this abroad?',
       answer: 'Absolutely. Your card works worldwide anywhere Mastercard/Visa is accepted with low FX fees.',
       isOpen: false
+    },
+    {
+      question: 'How do I contact support?',
+      answer: 'You can use the Live Chat button below or email us at support@financeapp.com. We are available 24/7.',
+      isOpen: false
     }
   ];
 
-  toggleFaq(index: number) {
+  // Dynamic filter based on search text
+  get filteredFaqs() {
+    if (!this.searchText) {
+      return this.faqs;
+    }
+    const term = this.searchText.toLowerCase();
+    return this.faqs.filter(faq => 
+      faq.question.toLowerCase().includes(term) || 
+      faq.answer.toLowerCase().includes(term)
+    );
+  }
+
+  toggleFaq(faqToToggle: any) {
     // Toggle the clicked one
-    this.faqs[index].isOpen = !this.faqs[index].isOpen;
+    faqToToggle.isOpen = !faqToToggle.isOpen;
     
-    // Optional: Close others when one is opened (Accordion effect)
-    // this.faqs.forEach((faq, i) => {
-    //   if (i !== index) faq.isOpen = false;
-    // });
+    // Optional: Close all others to keep it clean (Accordion style)
+    this.faqs.forEach(faq => {
+      if (faq !== faqToToggle) faq.isOpen = false;
+    });
   }
 }

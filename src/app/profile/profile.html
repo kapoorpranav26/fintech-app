@@ -1,11 +1,22 @@
 <header class="profile-header">
   <div class="header-content">
+    
     <div class="avatar-container">
-      <img [src]="user.avatar" alt="Profile">
-      <button class="edit-btn">
+      <img [src]="currentAvatar$ | async" alt="Profile">
+      
+      <label for="avatar-input" class="edit-btn">
         <i class="ph ph-pencil-simple"></i>
-      </button>
+      </label>
+
+      <input 
+        type="file" 
+        id="avatar-input" 
+        accept="image/*" 
+        (change)="onFileSelected($event)" 
+        style="display: none;"
+      >
     </div>
+
     <h2>{{ user.name }}</h2>
     <span class="email">{{ user.email }}</span>
   </div>

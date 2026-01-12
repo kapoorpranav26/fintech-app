@@ -1,17 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; // Import this for input fields
+import { FormsModule } from '@angular/forms'; 
+import { ProfileService } from '../services/profile.service'; // Ensure this path is correct
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule], // Add FormsModule here
+  imports: [CommonModule, FormsModule],
   templateUrl: './home.html',
   styleUrls: ['./home.scss']
 })
 export class HomeComponent {
-  balance = 41379.00;
 
+  // FIX: inject takes the Class Name, not 'this'
+  private profileService = inject(ProfileService);
+  
+  // Create the observable for the HTML to listen to
+  currentAvatar$ = this.profileService.avatar$;
+
+  balance = 41379.00;
   isBalanceHidden = false;
 
   toggleBalance() {
@@ -75,19 +82,19 @@ export class HomeComponent {
 
   showNotifications = false;
 
-  // 2. Dummy Notification Data
+  // Dummy Notification Data
   notifications = [
     { title: 'Payment Received', desc: 'Received $500 from John', time: '2 min ago', icon: 'ph-check-circle', color: '#22C55E' },
     { title: 'New Feature', desc: 'Check out the new stats page', time: '1 hr ago', icon: 'ph-star', color: '#6F4CFF' },
     { title: 'Security Alert', desc: 'New login from iPhone 13', time: '5 hrs ago', icon: 'ph-warning', color: '#FF3B30' }
   ];
 
-  // 3. Toggle the dropdown
+  // Toggle the dropdown
   toggleNotifications() {
     this.showNotifications = !this.showNotifications;
   }
 
-  // 4. Clear notifications (optional action)
+  // Clear notifications
   clearNotifications() {
     this.notifications = [];
     this.showNotifications = false;

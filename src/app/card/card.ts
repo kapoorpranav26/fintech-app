@@ -54,7 +54,7 @@ export class CardComponent implements OnInit {
   removeCurrentCard() {
     // Prevent removing the last card (optional, but good UX)
     if (this.cards.length <= 1) {
-      alert("You must have at least one card!");
+      alert("You only have one card at present!");
       return;
     }
 

@@ -5,13 +5,14 @@
       <i class="ph ph-arrow-left"></i>
     </button>
     <h2>Help Center</h2>
-    <div class="placeholder"></div> </header>
+    <div class="placeholder"></div> 
+  </header>
 
   <div class="search-section">
     <h2>How can we help you?</h2>
     <div class="search-box">
       <i class="ph ph-magnifying-glass"></i>
-      <input type="text" placeholder="Search for topics...">
+      <input type="text" [(ngModel)]="searchText" placeholder="Search for topics...">
     </div>
   </div>
 
@@ -20,18 +21,26 @@
 
     <div 
       class="faq-item" 
-      *ngFor="let faq of faqs; let i = index" 
+      *ngFor="let faq of filteredFaqs" 
       [class.active]="faq.isOpen"
-      (click)="toggleFaq(i)"
+      (click)="toggleFaq(faq)"
     >
       <div class="faq-header">
         <span>{{ faq.question }}</span>
         <i class="ph ph-caret-down"></i>
       </div>
       <div class="faq-body">
-        <p>{{ faq.answer }}</p>
+        <div class="inner-content">
+          <p>{{ faq.answer }}</p>
+        </div>
       </div>
     </div>
+
+    <div class="no-results" *ngIf="filteredFaqs.length === 0">
+      <i class="ph ph-magnifying-glass"></i>
+      <p>No results found for "{{ searchText }}"</p>
+    </div>
+
   </div>
 
   <div class="contact-section">

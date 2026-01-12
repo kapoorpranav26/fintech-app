@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common'; // Important for Standalone components
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common'; 
 import { Router } from '@angular/router'; 
-import { ThemeService } from '../theme'; // Ensure path is correct
+import { ThemeService } from '../theme'; 
+// 1. Import the ProfileService
+import { ProfileService } from '../services/profile.service'; 
 
 @Component({
   selector: 'app-profile',
@@ -12,12 +14,20 @@ import { ThemeService } from '../theme'; // Ensure path is correct
 })
 export class ProfileComponent implements OnInit {
   
+  // Dependencies
+  private router = inject(Router);
+  private themeService = inject(ThemeService);
+  private profileService = inject(ProfileService); // Inject the new service
+
   isDarkMode = false;
 
+  // 2. Create an Observable for the image source
+  currentAvatar$ = this.profileService.avatar$;
+
   user = {
-    name: 'Karan Aujla',
-    email: 'karanaujla@gmail.com',
-    avatar: 'https://i.pravatar.cc/150?img=11' // Fixed generic image for testing
+    name: 'Pranav Kapoor',
+    email: 'pranav85kapoor@gmail.com'
+    // removed 'avatar' from here since we use the service now
   };
 
   menuItems = [
@@ -27,21 +37,42 @@ export class ProfileComponent implements OnInit {
     { title: 'Help Center', icon: 'ph-question', color: '#F79E1B', bg: '#FFF8E1', route: '/help-center' }
   ];
 
-  constructor(private router: Router, private themeService: ThemeService) {}
-
   ngOnInit() {
-    // Subscribe to the global theme service
     this.themeService.isDarkMode$.subscribe(isDark => {
       this.isDarkMode = isDark;
     });
   }
+
+  /* --- FILE UPLOAD LOGIC --- */
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+
+      // Validation: ensure it's an image
+      if (!file.type.match('image.*')) {
+        alert('Please select a valid image file (PNG, JPG).');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e: ProgressEvent<FileReader>) => {
+        const result = e.target?.result as string;
+        // Save to service
+        this.profileService.updateAvatar(result);
+      };
+
+      reader.readAsDataURL(file);
+    }
+  }
+  /* ------------------------- */
 
   navigate(path: string) {
     this.router.navigate([path]);
   }
 
   toggleTheme() {
-    // We send the NEW state to the service
     this.themeService.toggleTheme(!this.isDarkMode);
   }
 

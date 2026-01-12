@@ -43,7 +43,7 @@ $dark-text-grey: #A0A0A0;
         width: 48px; height: 48px; 
         border-radius: 50%; 
         border: 2px solid rgba(255,255,255,0.2); 
-        object-fit: cover;
+        object-fit: cover; /* Keeps uploaded images proportional */
       }
       .text { 
         display: flex; flex-direction: column; 
@@ -54,10 +54,10 @@ $dark-text-grey: #A0A0A0;
   }
 }
 
-/* --- NOTIFICATIONS (NEW ADDITION) --- */
+/* --- NOTIFICATIONS --- */
 .notification-wrapper {
   position: relative;
-  z-index: 200; /* Ensures dropdown sits on top of everything */
+  z-index: 200;
 
   .notif-btn {
     background: rgba(255,255,255,0.1); 
@@ -293,7 +293,7 @@ $dark-text-grey: #A0A0A0;
     background-color: $dark-bg-body !important;
   }
 
-  /* 2. Notification Dropdown (NEW) */
+  /* 2. Notification Dropdown */
   .notif-dropdown {
     background: $dark-card-bg !important;
     border: 1px solid rgba(255,255,255,0.1);

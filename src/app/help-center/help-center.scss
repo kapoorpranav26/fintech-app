@@ -1,9 +1,9 @@
 /* --- WRAPPER --- */
 .help-wrapper {
-  padding: 20px 24px 120px 24px; /* Bottom padding for Nav Bar */
+  padding: 20px 24px 120px 24px;
   
   /* DARK MODE TEXT COLOR FIX */
-  :host-context(.dark-mode) & {
+  :host-context(.dark-theme) & {
     color: white;
   }
 }
@@ -15,21 +15,14 @@
   align-items: center;
   margin-bottom: 30px;
 
-  h2 {
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0;
-  }
+  h2 { font-size: 18px; font-weight: 600; margin: 0; }
 
   .back-btn {
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    color: #333;
-    padding: 0;
+    background: none; border: none; padding: 0;
+    font-size: 24px; cursor: pointer; color: #333;
+    display: flex; align-items: center;
 
-    :host-context(.dark-mode) & { color: white; }
+    :host-context(.dark-theme) & { color: white; }
   }
   
   .placeholder { width: 24px; }
@@ -40,41 +33,30 @@
   margin-bottom: 30px;
 
   h2 {
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 20px;
+    font-size: 24px; font-weight: 700; margin-bottom: 20px;
     max-width: 80%;
   }
 
   .search-box {
-    display: flex;
-    align-items: center;
+    display: flex; align-items: center;
     background: #F7F7F7;
     padding: 14px 18px;
     border-radius: 16px;
     gap: 12px;
     transition: background 0.3s ease;
 
-    :host-context(.dark-mode) & {
-      background: #1E1E1E; /* Dark background for input */
+    :host-context(.dark-theme) & {
+      background: #1E1E1E;
       border: 1px solid rgba(255,255,255,0.1);
     }
 
-    i {
-      font-size: 20px;
-      color: #999;
-    }
+    i { font-size: 20px; color: #999; }
 
     input {
-      border: none;
-      background: none;
-      outline: none;
-      width: 100%;
-      font-size: 15px;
-      color: #333;
+      border: none; background: none; outline: none;
+      width: 100%; font-size: 15px; color: #333;
       
-      :host-context(.dark-mode) & { color: white; }
-
+      :host-context(.dark-theme) & { color: white; }
       &::placeholder { color: #999; }
     }
   }
@@ -82,61 +64,52 @@
 
 /* --- FAQ LIST --- */
 .section-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #888;
-  margin-bottom: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: 14px; font-weight: 600; color: #888;
+  margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px;
 }
 
 .faq-item {
   background: white;
   border-radius: 16px;
   margin-bottom: 12px;
-  padding: 0 20px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0,0,0,0.03);
   transition: all 0.3s ease;
   border: 1px solid transparent;
 
-  /* DARK MODE CARD */
-  :host-context(.dark-mode) & {
+  :host-context(.dark-theme) & {
     background: #1E1E1E;
     box-shadow: none;
     border: 1px solid rgba(255,255,255,0.05);
   }
 
   .faq-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px;
     cursor: pointer;
 
-    span {
-      font-weight: 600;
-      font-size: 15px;
-    }
+    span { font-weight: 600; font-size: 15px; }
 
     i {
       color: #999;
+      font-size: 18px;
       transition: transform 0.3s ease;
     }
   }
 
+  /* SMOOTH ANIMATION LOGIC */
   .faq-body {
-    max-height: 0;
-    opacity: 0;
-    transition: max-height 0.3s ease, opacity 0.3s ease;
+    display: grid; 
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease-out;
     
-    p {
-      margin: 0;
-      padding-bottom: 20px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #666;
-      :host-context(.dark-mode) & { color: #AAA; }
+    .inner-content {
+      overflow: hidden;
+      p {
+        margin: 0; padding: 0 20px 20px 20px;
+        font-size: 14px; line-height: 1.5; color: #666;
+        :host-context(.dark-theme) & { color: #AAA; }
+      }
     }
   }
 
@@ -144,13 +117,22 @@
   &.active {
     .faq-header i {
       transform: rotate(180deg);
-      color: var(--accent-purple, #7F56D9);
+      color: #6F4CFF; /* Purple accent */
     }
     .faq-body {
-      max-height: 200px; /* Arbitrary large height */
-      opacity: 1;
+      grid-template-rows: 1fr; /* Expands to fit content naturally */
     }
   }
+}
+
+/* --- NO RESULTS STATE --- */
+.no-results {
+  text-align: center;
+  padding: 40px 0;
+  color: #999;
+  
+  i { font-size: 32px; margin-bottom: 10px; display: block; opacity: 0.5; }
+  p { font-size: 14px; margin: 0; }
 }
 
 /* --- CONTACT --- */
@@ -158,25 +140,16 @@
   margin-top: 40px;
 
   .contact-buttons {
-    display: flex;
-    gap: 12px;
+    display: flex; gap: 12px;
   }
 
   .contact-btn {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 50px;
-    border-radius: 14px;
-    border: none;
-    background: var(--accent-purple, #7F56D9);
-    color: white;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: transform 0.1s;
+    flex: 1; height: 50px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 14px; border: none;
+    background: #6F4CFF; color: white;
+    font-weight: 600; font-size: 14px;
+    cursor: pointer; transition: transform 0.1s;
 
     &:active { transform: scale(0.98); }
 
@@ -185,8 +158,8 @@
       border: 2px solid #E0E0E0;
       color: #333;
 
-      :host-context(.dark-mode) & {
-        border-color: #333;
+      :host-context(.dark-theme) & {
+        border-color: #444;
         color: white;
       }
     }
