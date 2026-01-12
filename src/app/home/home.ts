@@ -1,22 +1,25 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'; 
-import { ProfileService } from '../services/profile.service'; // Ensure this path is correct
+import { RouterLink } from '@angular/router'; // 1. Import RouterLink
+import { ProfileService } from '../services/profile.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink], // 2. Add RouterLink to imports
   templateUrl: './home.html',
   styleUrls: ['./home.scss']
 })
 export class HomeComponent {
 
-  // FIX: inject takes the Class Name, not 'this'
   private profileService = inject(ProfileService);
   
-  // Create the observable for the HTML to listen to
+  // Observable for the profile image
   currentAvatar$ = this.profileService.avatar$;
+
+  // 3. Dynamic Month Logic (Get current month name)
+  currentMonth = new Date().toLocaleString('en-US', { month: 'long' });
 
   balance = 41379.00;
   isBalanceHidden = false;

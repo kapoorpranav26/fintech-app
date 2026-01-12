@@ -207,9 +207,25 @@ $dark-text-grey: #A0A0A0;
   margin-bottom: 30px;
   box-shadow: 0 5px 20px rgba(0,0,0,0.02);
 
+  /* NEW: Interactive Styles */
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+  
+  /* Hover Effect: Lift and Glow */
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    .arrow { color: #6F4CFF; transform: translateX(3px); }
+  }
+
+  /* Click Effect: Press down */
+  &:active {
+    transform: scale(0.98);
+  }
+
   .bulb { font-size: 20px; }
   p { margin: 0; flex: 1; font-size: 13px; color: $text-dark; line-height: 1.4; }
-  .arrow { color: $text-grey; }
+  .arrow { color: $text-grey; transition: 0.2s; }
 }
 
 /* --- TRANSACTIONS LIST --- */
@@ -330,6 +346,12 @@ $dark-text-grey: #A0A0A0;
     color: #E0E0E0 !important;
     border: 1px solid rgba(255,255,255,0.05);
     
+    /* Hover state for dark mode */
+    &:hover {
+      background: #272738 !important; /* Slightly lighter */
+      border-color: rgba(255,255,255,0.1);
+    }
+
     p { color: #E0E0E0 !important; }
     .arrow { color: white !important; }
   }
