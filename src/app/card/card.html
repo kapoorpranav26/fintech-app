@@ -3,24 +3,22 @@
     <h1>My Cards</h1>
     
     <div class="header-actions">
-    
-    <button class="icon-btn delete" (click)="removeCurrentCard()">
-      <i class="ph ph-trash"></i>
-    </button>
-
-    <button class="icon-btn add" (click)="openModal('add')">
-      <i class="ph ph-plus"></i>
-    </button>
+      <button class="icon-btn delete" (click)="removeCurrentCard()">
+        <i class="ph ph-trash"></i>
+      </button>
+      <button class="icon-btn add" (click)="openModal('add')">
+        <i class="ph ph-plus"></i>
+      </button>
     </div>
   </header>
 
-  <div class="carousel-container">
+  <div class="carousel-container" *ngIf="cards.length > 0">
     
     <button class="nav-btn prev" (click)="prevCard()">
       <i class="ph ph-caret-left"></i>
     </button>
 
-    <div class="credit-card" [class.frozen]="isFrozen" [style.background]="currentCard.bg">
+    <div class="credit-card" [class.frozen]="currentCard.isFrozen" [style.background]="currentCard.bg">
       <div class="card-top">
         <i class="ph ph-asterisk-simple chip"></i>
         <span class="bank-name">{{ currentCard.bank }}</span>
@@ -33,7 +31,7 @@
       <div class="card-bottom">
         <div class="details">
           <label>Card Holder</label>
-          <span>{{ currentCard.holder }}</span>
+          <span>{{ currentCard.holder | uppercase }}</span>
         </div>
         <div class="details">
           <label>Expires</label>
@@ -59,10 +57,10 @@
 
   <div class="quick-actions">
     <div class="action-btn" (click)="toggleFreeze()">
-      <div class="icon-box" [class.active]="isFrozen">
-        <i class="ph" [class.ph-lock-key]="!isFrozen" [class.ph-lock-key-open]="isFrozen"></i>
+      <div class="icon-box" [class.active]="currentCard.isFrozen">
+        <i class="ph" [class.ph-lock-key]="!currentCard.isFrozen" [class.ph-lock-key-open]="currentCard.isFrozen"></i>
       </div>
-      <span>{{ isFrozen ? 'Unfreeze' : 'Freeze' }}</span>
+      <span>{{ currentCard.isFrozen ? 'Unfreeze' : 'Freeze' }}</span>
     </div>
 
     <div class="action-btn" (click)="openModal('pin')">
@@ -76,10 +74,10 @@
     </div>
   </div>
 
-  <div class="settings-list">
+  <div class="settings-list" *ngIf="currentCard.settings">
     <h3>Card Settings</h3>
     
-    <div class="setting-item" *ngFor="let item of settings">
+    <div class="setting-item" *ngFor="let item of currentCard.settings">
       <div class="left">
         <i class="ph" [ngClass]="item.icon"></i>
         <span>{{ item.label }}</span>
@@ -87,7 +85,7 @@
       
       <div class="toggle-switch" 
            [class.on]="item.active" 
-           (click)="item.active = !item.active">
+           (click)="toggleSetting(item)">
         <div class="knob"></div>
       </div>
     </div>
@@ -102,16 +100,20 @@
       <h3 *ngIf="activeModal === 'add'">Add New Card</h3>
       <h3 *ngIf="activeModal === 'pin'">Change PIN</h3>
       <h3 *ngIf="activeModal === 'limits'">Spending Limits</h3>
-      
       <button class="close-btn" (click)="closeModal()"><i class="ph ph-x"></i></button>
     </div>
 
     <div class="modal-body">
       
       <div *ngIf="activeModal === 'add'" class="form-group">
-        <input type="text" placeholder="Card Holder Name" [(ngModel)]="newCard.holder">
+        <input type="text" placeholder="Card Holder Name" [(ngModel)]="newCard.holder" disabled style="opacity: 0.7;">
+        
+        <select [(ngModel)]="newCard.bank">
+          <option *ngFor="let b of banks" [value]="b">{{ b }}</option>
+        </select>
+
         <input type="text" placeholder="Card Number" [(ngModel)]="newCard.number">
-        <input type="text" placeholder="MM/YY" [(ngModel)]="newCard.expiry">
+        <input type="text" placeholder="Expiry (MM/YY)" [(ngModel)]="newCard.expiry">
       </div>
 
       <div *ngIf="activeModal === 'pin'" class="form-group">

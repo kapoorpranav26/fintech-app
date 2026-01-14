@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router'; // <--- Import Router Service AND RouterLink
+import { Router, RouterLink } from '@angular/router'; 
+import { AuthService } from '../services/auth.service'; // Import the service you created
 
 @Component({
   selector: 'app-login',
@@ -9,23 +10,45 @@ import { Router, RouterLink } from '@angular/router'; // <--- Import Router Serv
   imports: [
     CommonModule, 
     FormsModule, 
-    RouterLink // <--- Keep this so your HTML buttons work
+    RouterLink 
   ],
   templateUrl: './login.html',
   styleUrls: ['./login.scss']
 })
 export class LoginComponent {
+  // Use 'inject' for a cleaner standalone component approach
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
   email = '';
   password = '';
   errorMessage = '';
-
-  // FIX: Inject 'Router' (Service), NOT 'RouterLink'
-  constructor(private router: Router) {}
+  isLoading = false;
 
   onLogin() {
-    // Simple mock validation
+    this.errorMessage = '';
+    
     if (this.email && this.password) {
-      this.router.navigate(['/home']); // Now this will work!
+      this.isLoading = true;
+
+      const credentials = {
+        email: this.email,
+        password: this.password
+      };
+
+      // Call your Node.js backend on port 5000
+      this.authService.login(credentials).subscribe({
+        next: (res) => {
+          this.isLoading = false;
+          // Token is automatically saved in localStorage by AuthService
+          this.router.navigate(['/home']); 
+        },
+        error: (err) => {
+          this.isLoading = false;
+          // Show the specific error message from your authController.js
+          this.errorMessage = err.error?.msg || 'Invalid email or password. Please try again.';
+        }
+      });
     } else {
       this.errorMessage = 'Please enter your email and password';
     }

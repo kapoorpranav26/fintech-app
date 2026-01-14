@@ -1,105 +1,142 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms'; 
-import { RouterLink } from '@angular/router'; // 1. Import RouterLink
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { ProfileService } from '../services/profile.service';
+import { UserService } from '../services/user.service';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink], // 2. Add RouterLink to imports
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './home.html',
   styleUrls: ['./home.scss']
 })
-export class HomeComponent {
-
+export class HomeComponent implements OnInit {
   private profileService = inject(ProfileService);
-  
-  // Observable for the profile image
-  currentAvatar$ = this.profileService.avatar$;
+  private userService = inject(UserService);
+  private cdr = inject(ChangeDetectorRef);
 
-  // 3. Dynamic Month Logic (Get current month name)
+  currentAvatar$ = this.profileService.avatar$;
   currentMonth = new Date().toLocaleString('en-US', { month: 'long' });
 
-  balance = 41379.00;
+  balance = 0;
   isBalanceHidden = false;
+  userName = 'User';
+  transactions: any[] = [];
+
+  // Notifications State
+  notifications: any[] = [];
+  showNotifications = false;
+  hasUnread = false;
+
+  activeModal: 'transfer' | 'withdraw' | 'topup' | null = null;
+  transactionAmount: number | null = null;
+
+  ngOnInit() {
+    this.loadUserData();
+  }
+
+  loadUserData() {
+    this.userService.getUserProfile().subscribe({
+      next: (data) => {
+        this.balance = Number(data.balance);
+        this.transactions = data.transactions || [];
+        this.userName = data.name || 'User';
+        this.profileService.setAvatar(data.avatar);
+
+        // Load notifications after user data
+        this.loadNotifications();
+
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Could not load user data', err)
+    });
+  }
+
+  loadNotifications() {
+    this.userService.getNotifications().subscribe({
+      next: (data) => {
+        this.notifications = data;
+        // Logic: if we have items, assume they are unread for now (or use isRead field)
+        this.hasUnread = this.notifications.some(n => !n.isRead);
+      }
+    });
+  }
 
   toggleBalance() {
     this.isBalanceHidden = !this.isBalanceHidden;
   }
-  
-  // Variables to control the Pop-ups (Modals)
-  activeModal: 'transfer' | 'withdraw' | 'topup' | null = null;
-  transactionAmount: number | null = null;
 
-  transactions = [
-    { name: 'Youtube', desc: 'Subscription', amount: -15.00, icon: 'ph-youtube-logo', color: '#FF0000', bg: '#FFEBEE' },
-    { name: 'Stripe', desc: 'Salary', amount: 3000.00, icon: 'ph-stripe-logo', color: '#6772E5', bg: '#F3F5FC' },
-    { name: 'Google Play', desc: 'Book Purchase', amount: -139.00, icon: 'ph-google-play-logo', color: '#0F9D58', bg: '#E8F5E9' },
-  ];
-
-  // Open the specific modal
   openModal(type: 'transfer' | 'withdraw' | 'topup') {
     this.activeModal = type;
-    this.transactionAmount = null; // Reset input
+    this.transactionAmount = null;
   }
 
-  // Close the modal
   closeModal() {
     this.activeModal = null;
+    this.transactionAmount = null;
   }
 
-  // Perform the Action
   confirmTransaction() {
+    if (!this.activeModal) return;
     if (!this.transactionAmount || this.transactionAmount <= 0) return;
 
-    if (this.activeModal === 'topup') {
-      this.balance += this.transactionAmount; // Add money
-      
-      // Add to history
-      this.transactions.unshift({
-        name: 'Top Up', desc: 'Wallet Deposit', amount: this.transactionAmount, icon: 'ph-wallet', color: '#2D1B69', bg: '#F2EFFF'
-      });
+    const amountValue = this.activeModal === 'topup' ? this.transactionAmount : -this.transactionAmount;
 
-    } else {
-      // Check if they have enough money
-      if (this.transactionAmount > this.balance) {
+    if (amountValue < 0 && Math.abs(amountValue) > this.balance) {
         alert('Insufficient funds!');
         return;
-      }
-      this.balance -= this.transactionAmount; // Deduct money
-      
-      // Add to history
-      this.transactions.unshift({
-        name: this.activeModal === 'transfer' ? 'Transfer' : 'Withdraw',
-        desc: 'Completed',
-        amount: -this.transactionAmount,
-        icon: this.activeModal === 'transfer' ? 'ph-paper-plane-right' : 'ph-bank',
-        color: '#1A1A1A',
-        bg: '#F5F5F7'
-      });
     }
 
-    this.closeModal();
+    const payload = {
+      name: this.activeModal === 'topup' ? 'Top Up' : (this.activeModal === 'transfer' ? 'Transfer' : 'Withdraw'),
+      desc: 'Completed',
+      amount: amountValue,
+      icon: this.activeModal === 'topup' ? 'ph-wallet' : (this.activeModal === 'transfer' ? 'ph-paper-plane-right' : 'ph-bank'),
+      color: '#1A1A1A',
+      bg: '#F5F5F7'
+    };
+
+    this.userService.postTransaction(payload).subscribe({
+      next: (updatedUser) => {
+        this.balance = Number(updatedUser.balance);
+        this.transactions = updatedUser.transactions || [];
+        this.closeModal();
+        // this.loadUserData();
+
+        // Refresh notifications because the backend just created one!
+        this.loadNotifications();
+
+        this.cdr.detectChanges();
+      },
+      error: (err) => alert(err.error?.msg || 'Transaction failed')
+    });
   }
 
-  showNotifications = false;
-
-  // Dummy Notification Data
-  notifications = [
-    { title: 'Payment Received', desc: 'Received $500 from John', time: '2 min ago', icon: 'ph-check-circle', color: '#22C55E' },
-    { title: 'New Feature', desc: 'Check out the new stats page', time: '1 hr ago', icon: 'ph-star', color: '#6F4CFF' },
-    { title: 'Security Alert', desc: 'New login from iPhone 13', time: '5 hrs ago', icon: 'ph-warning', color: '#FF3B30' }
-  ];
-
-  // Toggle the dropdown
   toggleNotifications() {
     this.showNotifications = !this.showNotifications;
   }
 
-  // Clear notifications
   clearNotifications() {
-    this.notifications = [];
-    this.showNotifications = false;
+    this.userService.clearNotifications().subscribe(() => {
+        this.notifications = [];
+        this.hasUnread = false;
+        this.showNotifications = false;
+    });
+  }
+
+  // Helper to calculate "2 mins ago", etc.
+  getTimeAgo(dateString: string): string {
+    const date = new Date(dateString);
+    const now = new Date();
+    const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+
+    if (seconds < 60) return 'Just now';
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes} min ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours} hr ago`;
+    return '1 day ago';
   }
 }

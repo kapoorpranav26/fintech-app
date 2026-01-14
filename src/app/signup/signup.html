@@ -5,12 +5,19 @@
     <p>Join us to manage your finances</p>
   </div>
 
-  <form class="login-form">
+  <form class="login-form" #signupForm="ngForm" (ngSubmit)="onSignup()">
+    
     <div class="input-group">
       <label>Full Name</label>
       <div class="input-wrapper">
         <i class="ph ph-user"></i>
-        <input type="text" placeholder="John Doe" required>
+        <input 
+          type="text" 
+          name="name" 
+          [(ngModel)]="signupData.name" 
+          placeholder="John Doe" 
+          required 
+          #nameInput="ngModel">
       </div>
     </div>
 
@@ -18,7 +25,14 @@
       <label>Email Address</label>
       <div class="input-wrapper">
         <i class="ph ph-envelope-simple"></i>
-        <input type="email" placeholder="name@example.com" required>
+        <input 
+          type="email" 
+          name="email" 
+          [(ngModel)]="signupData.email" 
+          placeholder="name@example.com" 
+          required 
+          email
+          #emailInput="ngModel">
       </div>
     </div>
 
@@ -26,11 +40,18 @@
       <label>Password</label>
       <div class="input-wrapper">
         <i class="ph ph-lock-key"></i>
-        <input type="password" placeholder="••••••••" required>
+        <input 
+          type="password" 
+          name="password" 
+          [(ngModel)]="signupData.password" 
+          placeholder="••••••••" 
+          required 
+          minlength="6"
+          #passInput="ngModel">
       </div>
     </div>
 
-    <button type="button" class="login-btn">
+    <button type="submit" class="login-btn" [disabled]="signupForm.invalid">
       Sign Up <i class="ph ph-arrow-right"></i>
     </button>
   </form>

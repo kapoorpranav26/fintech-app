@@ -2,8 +2,9 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common'; 
 import { Router } from '@angular/router'; 
 import { ThemeService } from '../theme'; 
-// 1. Import the ProfileService
 import { ProfileService } from '../services/profile.service'; 
+import { UserService } from '../services/user.service';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-profile',
@@ -14,20 +15,18 @@ import { ProfileService } from '../services/profile.service';
 })
 export class ProfileComponent implements OnInit {
   
-  // Dependencies
   private router = inject(Router);
   private themeService = inject(ThemeService);
-  private profileService = inject(ProfileService); // Inject the new service
+  private profileService = inject(ProfileService);
+  private userService = inject(UserService);
+  private authService = inject(AuthService);
 
   isDarkMode = false;
-
-  // 2. Create an Observable for the image source
   currentAvatar$ = this.profileService.avatar$;
 
   user = {
-    name: 'Pranav Kapoor',
-    email: 'pranav85kapoor@gmail.com'
-    // removed 'avatar' from here since we use the service now
+    name: '',
+    email: ''
   };
 
   menuItems = [
@@ -41,6 +40,12 @@ export class ProfileComponent implements OnInit {
     this.themeService.isDarkMode$.subscribe(isDark => {
       this.isDarkMode = isDark;
     });
+    
+    // Load basic info from local storage (set during login)
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+        this.user = JSON.parse(storedUser);
+    }
   }
 
   /* --- FILE UPLOAD LOGIC --- */
@@ -50,23 +55,42 @@ export class ProfileComponent implements OnInit {
     if (input.files && input.files[0]) {
       const file = input.files[0];
 
-      // Validation: ensure it's an image
+      // Validation
       if (!file.type.match('image.*')) {
         alert('Please select a valid image file (PNG, JPG).');
         return;
       }
+      
+      if (file.size > 2 * 1024 * 1024) { // 2MB limit
+          alert('File is too large. Max 2MB.');
+          return;
+      }
 
       const reader = new FileReader();
       reader.onload = (e: ProgressEvent<FileReader>) => {
-        const result = e.target?.result as string;
-        // Save to service
-        this.profileService.updateAvatar(result);
+        const base64String = e.target?.result as string;
+        
+        // 1. Send to Backend
+        this.userService.updateAvatar(base64String).subscribe({
+            next: () => {
+                // 2. Update Local Service State
+                this.profileService.updateLocalAvatar(base64String);
+                // Also update local storage user object so it persists on refresh before DB fetch
+                const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+                currentUser.avatar = base64String;
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                alert('Profile photo updated!');
+            },
+            error: (err) => {
+                console.error(err);
+                alert('Failed to upload image.');
+            }
+        });
       };
 
       reader.readAsDataURL(file);
     }
   }
-  /* ------------------------- */
 
   navigate(path: string) {
     this.router.navigate([path]);
@@ -77,6 +101,6 @@ export class ProfileComponent implements OnInit {
   }
 
   logout() {
-    this.router.navigate(['/login']);
+    this.authService.logout();
   }
 }

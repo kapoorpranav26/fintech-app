@@ -15,7 +15,7 @@ $text-grey: #9CA3AF;
   padding: 24px 24px 100px 24px;
   background-color: $bg-light;
   min-height: 100vh;
-  box-sizing: border-box; /* Ensures padding doesn't overflow width */
+  box-sizing: border-box;
 }
 
 /* --- HEADER --- */
@@ -69,10 +69,7 @@ header {
       display: flex; align-items: center; justify-content: center;
       color: white;
       font-size: 14px;
-      cursor: pointer;
-      transition: transform 0.2s;
-
-      &:active { transform: scale(0.9); }
+      cursor: default; /* Visual only here */
     }
   }
 }
@@ -123,11 +120,12 @@ header {
 
         &::placeholder { color: #ccc; font-weight: 400; }
 
-        /* Readonly styling */
+        /* Readonly styling for static fields */
         &[readonly] {
           cursor: default;
           background: transparent;
           border: 1px solid #eee;
+          color: #888;
         }
 
         &:not([readonly]):focus {
@@ -158,6 +156,12 @@ header {
   &:active { 
     transform: scale(0.98); 
     box-shadow: 0 5px 10px rgba(45, 27, 105, 0.2);
+  }
+  
+  &:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
   }
 }
 
@@ -191,6 +195,7 @@ header {
           &[readonly] {
              background-color: #252525 !important;
              border-color: #333 !important;
+             color: #666 !important;
           }
 
           &:focus {

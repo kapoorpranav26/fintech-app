@@ -1,20 +1,16 @@
 <div class="home-wrapper">
-  
   <header class="home-header">
     <div class="user-row">
       <div class="profile-info">
-        
         <img [src]="currentAvatar$ | async" alt="User">
-        
         <div class="text">
-          <span class="sub">Hello User!</span>
+          <span class="sub">Hello {{ userName }}!</span>
           <span class="main">Welcome back</span>
         </div>
       </div>
 
       <div class="notification-wrapper">
-        
-        <button class="notif-btn" (click)="toggleNotifications()">
+        <button type="button" class="notif-btn" (click)="toggleNotifications()">
           <i class="ph ph-bell"></i>
           <span class="badge" *ngIf="notifications.length > 0"></span>
         </button>
@@ -24,17 +20,25 @@
             <span>Notifications</span>
             <small (click)="clearNotifications()">Clear all</small>
           </div>
-
+          
           <div class="notif-list">
             <div class="notif-item" *ngFor="let n of notifications">
-              <div class="icon" [style.color]="n.color">
-                <i class="ph" [ngClass]="n.icon"></i>
+              
+              <div class="icon-box success" *ngIf="n.type === 'success'">
+                <i class="ph ph-check-circle"></i>
               </div>
+              <div class="icon-box warning" *ngIf="n.type === 'warning'">
+                <i class="ph ph-warning"></i>
+              </div>
+              <div class="icon-box info" *ngIf="n.type === 'info'">
+                <i class="ph ph-star"></i>
+              </div>
+
               <div class="text">
                 <span class="title">{{ n.title }}</span>
-                <span class="desc">{{ n.desc }}</span>
+                <span class="desc">{{ n.message }}</span>
               </div>
-              <span class="time">{{ n.time }}</span>
+              <span class="time">{{ getTimeAgo(n.createdAt) }}</span>
             </div>
 
             <div class="empty-state" *ngIf="notifications.length === 0">
@@ -42,26 +46,25 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </header>
 
   <main class="content-area">
-    
     <div class="balance-card">
       <div class="top-label">
         <span>TOTAL BALANCE</span>
         <i class="ph" 
-           [class.ph-eye]="!isBalanceHidden" 
-           [class.ph-eye-slash]="isBalanceHidden" 
-           (click)="toggleBalance()">
+          [class.ph-eye]="!isBalanceHidden" 
+          [class.ph-eye-slash]="isBalanceHidden" 
+          (click)="toggleBalance()"
+          style="cursor: pointer;">
         </i>
       </div>
 
       <div class="amount-display">
-        <span *ngIf="!isBalanceHidden">${{ balance | number:'1.2-2' }}</span>
-        <span *ngIf="isBalanceHidden" class="hidden-dots">••••••</span>
+        <span [hidden]="isBalanceHidden">${{ balance | number:'1.2-2' }}</span>
+        <span [hidden]="!isBalanceHidden" class="hidden-dots">******</span>
       </div>
       
       <div class="action-buttons">
@@ -80,7 +83,7 @@
       </div>
     </div>
 
-    <div class="insight-banner" routerLink="/stats">
+    <div class="insight-banner" routerLink="/stats" style="cursor: pointer;">
       <div class="bulb">💡</div>
       <p>Check your <strong>Financial Insight</strong> for {{ currentMonth }}!</p>
       <i class="ph ph-caret-right arrow"></i>
@@ -88,7 +91,6 @@
 
     <div class="transactions-list">
       <h3>Recent Transactions</h3>
-      
       <div class="txn-item" *ngFor="let t of transactions">
         <div class="left-side">
           <div class="logo-box" [style.background]="t.bg" [style.color]="t.color">
@@ -99,7 +101,6 @@
             <span class="desc">{{ t.desc }}</span>
           </div>
         </div>
-        
         <div class="right-side">
           <span class="txn-amount" [class.negative]="t.amount < 0">
             {{ t.amount > 0 ? '+' : '' }}${{ t.amount | number:'1.2-2' }}
@@ -107,14 +108,13 @@
         </div>
       </div>
     </div>
-
   </main>
 
   <div class="modal-overlay" *ngIf="activeModal" (click)="closeModal()">
     <div class="modal-content" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ activeModal | titlecase }}</h3>
-        <button class="close-btn" (click)="closeModal()"><i class="ph ph-x"></i></button>
+        <button type="button" class="close-btn" (click)="closeModal()"><i class="ph ph-x"></i></button>
       </div>
       <div class="modal-body">
         <p>Enter amount to {{ activeModal }}:</p>
@@ -123,15 +123,14 @@
           <input type="number" [(ngModel)]="transactionAmount" placeholder="0.00" autofocus>
         </div>
         <div class="quick-amounts">
-          <button (click)="transactionAmount = 10">$10</button>
-          <button (click)="transactionAmount = 50">$50</button>
-          <button (click)="transactionAmount = 100">$100</button>
+          <button type="button" (click)="transactionAmount = 10">$10</button>
+          <button type="button" (click)="transactionAmount = 50">$50</button>
+          <button type="button" (click)="transactionAmount = 100">$100</button>
         </div>
-        <button class="confirm-btn" (click)="confirmTransaction()">
+        <button type="button" class="confirm-btn" (click)="confirmTransaction()">
           Confirm
         </button>
       </div>
     </div>
   </div>
-
 </div>
