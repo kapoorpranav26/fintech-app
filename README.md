@@ -61,11 +61,7 @@ fintech-app/
 
 
 ⚙️ Installation & Setup
-You need to run both the Frontend and Backend for the app to work.
-
-1. Prerequisites
+You need to run both the Frontend and Backend for the app to work. Backend has been moved to the other repository.
 Node.js (v18 or higher)
-
 PostgreSQL (installed and running)
-
 Angular CLI: npm install -g @angular/cli
